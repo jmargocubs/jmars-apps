@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f2ed">
+    <meta name="description" content="Jmars Apps — published iPhone, iPad and Apple TV betas, sourced from the live app catalogs.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Jmars Apps — Software, in its right place</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Jmars Apps home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>Jmars<span class="brand-light"> Apps</span></span>
+      </a>
+      <a class="header-link" href="https://github.com/jmargocubs">Developer <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A considered collection</p>
+          <h1 id="hero-title">Software, in its <em>right place.</em></h1>
+          <p class="hero-description">Explore the latest Jmars apps for iPhone, iPad and Apple TV. Builds and release notes come directly from the live catalogs.</p>
+          <p class="beta-note"><span aria-hidden="true">ⓘ</span> Beta IPAs are unsigned. Bring your own compatible signing and installation setup.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="art-core"><span>J</span></div>
+          <span class="orbit-label label-a">01 / iOS</span>
+          <span class="orbit-label label-b">02 / tvOS</span>
+          <span class="orbit-label label-c">LIVE CATALOG</span>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The catalog</p>
+            <h2 id="catalog-title">Find your next favorite.</h2>
+          </div>
+          <p id="catalog-count" class="catalog-count" aria-live="polite">Loading live catalogs…</p>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-tabs" role="tablist" aria-label="Choose platform">
+            <button class="platform-tab is-active" id="tab-ios" role="tab" aria-selected="true" aria-controls="platform-panel" data-platform="ios">iPhone &amp; iPad <span id="ios-count"></span></button>
+            <button class="platform-tab" id="tab-tvos" role="tab" aria-selected="false" aria-controls="platform-panel" data-platform="tvos">Apple TV <span id="tvos-count"></span></button>
+          </div>
+          <div id="source-actions" class="source-actions" aria-live="polite"></div>
+        </div>
+
+        <div id="catalog-status" class="catalog-status" role="status">Connecting to the live catalogs…</div>
+        <div id="platform-panel" class="app-grid" role="tabpanel" aria-labelledby="tab-ios"></div>
+      </section>
+
+      <section class="howto" aria-label="Installation notes">
+        <div class="howto-index">A note before you install</div>
+        <div>
+          <h2>Your device. Your signing.</h2>
+          <p>These are unsigned beta builds. Use a signing app and certificate you trust, and check each app’s minimum OS and release notes before installing. Downloads link to their original release assets; Jmars Apps does not rehost or alter them.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">J</span><span>Jmars<span class="brand-light"> Apps</span></span></a>
+      <p>Live metadata from the existing iOS and Apple TV catalogs.</p>
+      <div class="footer-links">
+        <a href="https://jmargocubs.github.io/feather-apps/source.json">iOS source</a>
+        <a href="https://jmargocubs.github.io/feather-apps/tvos-source.json">Apple TV source</a>
+        <a href="https://github.com/jmargocubs/feather-apps">Catalog repository</a>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
