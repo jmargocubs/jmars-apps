@@ -1,4 +1,4 @@
-import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js";
+import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-2";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
 
 const els = {
