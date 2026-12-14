@@ -2,15 +2,31 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL } from "../catalog.js";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "../theme.js";
-import { REFERRALS } from "../referrals.js";
 
-test("platform catalogs keep Apple TV apps out of the iOS listing", () => {
+test("catalog only shows current active iOS and tvOS apps", () => {
   const result = splitCatalogs(
-    { apps: [{ bundleIdentifier: "ios.one" }, { bundleIdentifier: "tv.one" }, { bundleIdentifier: "ios.two" }] },
-    { apps: [{ bundleIdentifier: "tv.one" }] },
+    { apps: [
+      { bundleIdentifier: "com.cubbiestream.kyro.rooms" },
+      { bundleIdentifier: "com.cubbiestream.kyro" },
+      { bundleIdentifier: "com.cubbiestream.kyro.tvos" },
+      { bundleIdentifier: "app.flippy.reader" },
+      { bundleIdentifier: "com.sunnymeadow.app.beta" },
+      { bundleIdentifier: "com.cubbiestream.kyro.labs" },
+      { bundleIdentifier: "app.infraforge" },
+    ] },
+    { apps: [
+      { bundleIdentifier: "com.cubbiestream.kyro.tvos" },
+      { bundleIdentifier: "com.cubbiestream.kyro.tvos.rooms" },
+      { bundleIdentifier: "com.cubbiestream.kyro.tvos.marquee" },
+    ] },
   );
-  assert.deepEqual(result.ios.map((app) => app.bundleIdentifier), ["ios.one", "ios.two"]);
-  assert.deepEqual(result.tvos.map((app) => app.bundleIdentifier), ["tv.one"]);
+  assert.deepEqual(result.ios.map((app) => app.bundleIdentifier), [
+    "com.cubbiestream.kyro.rooms",
+    "app.flippy.reader",
+    "com.sunnymeadow.app.beta",
+    "app.infraforge",
+  ]);
+  assert.deepEqual(result.tvos.map((app) => app.bundleIdentifier), ["com.cubbiestream.kyro.tvos"]);
 });
 
 test("catalogs stay pointed to the original compatible feed endpoints", () => {
@@ -38,17 +54,4 @@ test("seasonal theme can be disabled centrally and classic mode remains selectab
   assert.equal(resolveTheme(null), "winter");
   assert.equal(resolveTheme("classic"), "classic");
   assert.equal(resolveTheme(null, false), "classic");
-});
-
-test("owner-configured service referrals keep exact links and supplied offer details", () => {
-  assert.deepEqual(REFERRALS.map(({ id, href }) => [id, href]), [
-    ["rakuten", "https://www.rakuten.com/r/DAVIDB9459?eeid=44971"],
-    ["muse", "https://muse.ai/join"],
-  ]);
-  const muse = REFERRALS.find((item) => item.id === "muse");
-  assert.equal(muse.code, "WNY767");
-  assert.match(muse.description, /within 48 hours/);
-  assert.match(muse.offer, /each receive 1 billion Muse tokens/);
-  assert.match(muse.offer, /subject to Muse offer terms/);
-  assert.ok(!REFERRALS.find((item) => item.id === "rakuten").description.match(/\$\d|bonus/i));
 });

@@ -1,13 +1,26 @@
 export const IOS_SOURCE_URL = "https://jmargocubs.github.io/feather-apps/source.json";
 export const TVOS_SOURCE_URL = "https://jmargocubs.github.io/feather-apps/tvos-source.json";
 
+// Keep the public page focused on the apps currently in active development.
+// Experimental builds, migration utilities, and retired products remain in
+// their original feeds for existing users but are intentionally not listed here.
+export const CURRENT_IOS_APP_IDS = new Set([
+  "com.cubbiestream.kyro.rooms",
+  "app.flippy.reader", // Zepzi
+  "com.sunnymeadow.app.beta",
+  "app.infraforge",
+]);
+export const CURRENT_TVOS_APP_IDS = new Set([
+  "com.cubbiestream.kyro.tvos",
+]);
+
 export function splitCatalogs(iosCatalog, tvosCatalog) {
   const tvosApps = Array.isArray(tvosCatalog?.apps) ? tvosCatalog.apps : [];
   const tvosIdentifiers = new Set(tvosApps.map((app) => app.bundleIdentifier).filter(Boolean));
   const allIosApps = Array.isArray(iosCatalog?.apps) ? iosCatalog.apps : [];
   return {
-    ios: allIosApps.filter((app) => app?.bundleIdentifier && !tvosIdentifiers.has(app.bundleIdentifier)),
-    tvos: tvosApps.filter((app) => app?.bundleIdentifier),
+    ios: allIosApps.filter((app) => app?.bundleIdentifier && CURRENT_IOS_APP_IDS.has(app.bundleIdentifier) && !tvosIdentifiers.has(app.bundleIdentifier)),
+    tvos: tvosApps.filter((app) => app?.bundleIdentifier && CURRENT_TVOS_APP_IDS.has(app.bundleIdentifier)),
   };
 }
 

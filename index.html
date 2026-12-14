@@ -3,53 +3,38 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101824">
-    <meta name="description" content="Jmars Apps — published iPhone, iPad and Apple TV betas, sourced from the live app catalogs.">
+    <meta name="theme-color" content="#102019">
+    <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Jmars Apps — Software, in its right place</title>
-    <link rel="stylesheet" href="styles.css?v=1d03e44">
-    <script type="module" src="app.js?v=1d03e44"></script>
+    <title>Jmars Apps</title>
+    <link rel="stylesheet" href="styles.css?v=apps-direct-1">
+    <script type="module" src="app.js?v=apps-direct-1"></script>
   </head>
   <body>
+    <div class="icicle-frame" aria-hidden="true">
+      <div class="icicle-edge top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="icicle-edge bottom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="icicle-edge left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="icicle-edge right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="snowfall" aria-hidden="true"></div>
+
     <header class="site-header">
-      <div class="light-string" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <a class="brand" href="#top" aria-label="Jmars Apps home">
+      <a class="brand" href="#apps" aria-label="Jmars Apps">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span>Jmars<span class="brand-light"> Apps</span></span>
       </a>
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Turn Christmas lights off">✦ <span>Winter lights on</span></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Turn Christmas lights off">✦ <span>Christmas lights on</span></button>
         <a class="header-link" href="https://github.com/jmargocubs">Developer <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
-    <div class="snowfall" aria-hidden="true"></div>
-    <main id="top" class="shell">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> A considered collection</p>
-          <h1 id="hero-title">Software, in its <em>right place.</em></h1>
-          <p class="hero-description">Explore the latest Jmars apps for iPhone, iPad and Apple TV. Builds and release notes come directly from the live catalogs.</p>
-          <p class="beta-note"><span aria-hidden="true">ⓘ</span> Beta IPAs are unsigned. Bring your own compatible signing and installation setup.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
-          <div class="art-core"><span>J</span></div>
-          <span class="orbit-label label-a">01 / iOS</span>
-          <span class="orbit-label label-b">02 / tvOS</span>
-          <span class="orbit-label label-c">LIVE CATALOG</span>
-        </div>
-      </section>
-
+    <main id="apps" class="shell">
       <section class="catalog-section" aria-labelledby="catalog-title">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">The catalog</p>
-            <h2 id="catalog-title">Find your next favorite.</h2>
-          </div>
-          <p id="catalog-count" class="catalog-count" aria-live="polite">Loading live catalogs…</p>
+          <h1 id="catalog-title">Apps</h1>
+          <p id="catalog-count" class="catalog-count" aria-live="polite">Loading…</p>
         </div>
 
         <div class="platform-row">
@@ -63,33 +48,15 @@
         <div id="catalog-status" class="catalog-status" role="status">Connecting to the live catalogs…</div>
         <div id="platform-panel" class="app-grid" role="tabpanel" aria-labelledby="tab-ios"></div>
       </section>
-
-      <section class="howto" aria-label="Installation notes">
-        <div class="howto-index">A note before you install</div>
-        <div>
-          <h2>Your device. Your signing.</h2>
-          <p>These are unsigned beta builds. Use a signing app and certificate you trust, and check each app’s minimum OS and release notes before installing. Downloads link to their original release assets; Jmars Apps does not rehost or alter them.</p>
-        </div>
-      </section>
-
-      <section class="recommended-services" aria-labelledby="recommended-services-title">
-        <div class="recommendations-heading">
-          <p class="eyebrow">A few useful links</p>
-          <h2 id="recommended-services-title">Recommended services.</h2>
-          <p class="referral-disclosure">Disclosure: The owner of Jmars Apps may receive referral rewards if you shop or join through these links.</p>
-        </div>
-        <div id="service-grid" class="service-grid"></div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">J</span><span>Jmars<span class="brand-light"> Apps</span></span></a>
-      <p>Live metadata from the existing iOS and Apple TV catalogs.</p>
-      <div class="footer-links">
+      <a class="brand footer-brand" href="#apps"><span class="brand-mark" aria-hidden="true">J</span><span>Jmars<span class="brand-light"> Apps</span></span></a>
+      <nav class="footer-links" aria-label="Catalog sources">
         <a href="https://jmargocubs.github.io/feather-apps/source.json">iOS source</a>
         <a href="https://jmargocubs.github.io/feather-apps/tvos-source.json">Apple TV source</a>
-        <a href="https://github.com/jmargocubs/feather-apps">Catalog repository</a>
-      </div>
+        <a href="https://github.com/jmargocubs/feather-apps">Catalog</a>
+      </nav>
     </footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>

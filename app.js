@@ -1,6 +1,5 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
-import { REFERRALS } from "./referrals.js";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
@@ -13,18 +12,17 @@ const els = {
   tabs: [...document.querySelectorAll(".platform-tab")],
   themeToggle: document.querySelector("#theme-toggle"),
   themeColor: document.querySelector('meta[name="theme-color"]'),
-  serviceGrid: document.querySelector("#service-grid"),
 };
 
 function applyTheme(preference) {
   const theme = resolveTheme(preference);
   document.documentElement.dataset.theme = theme;
-  els.themeColor?.setAttribute("content", theme === "winter" ? "#101824" : "#f4f2ed");
+  els.themeColor?.setAttribute("content", theme === "winter" ? "#102019" : "#f4f2ed");
   if (els.themeToggle) {
     els.themeToggle.hidden = !SEASONAL_THEME_ENABLED;
     els.themeToggle.setAttribute("aria-pressed", String(theme === "winter"));
     els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas lights off" : "Turn Christmas lights on");
-    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Winter lights on" : "Winter lights off";
+    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas lights on" : "Christmas lights off";
   }
 }
 
@@ -112,28 +110,6 @@ function renderSourceActions(platform) {
   els.sources.replaceChildren(actions);
 }
 
-function renderRecommendations() {
-  const fragment = document.createDocumentFragment();
-  for (const referral of REFERRALS) {
-    const card = node("article", "service-card");
-    card.append(node("p", "service-label", "Recommended service"));
-    card.append(node("h3", "service-name", referral.name));
-    card.append(node("p", "service-description", referral.description));
-    if (referral.offer) card.append(node("p", "service-offer", referral.offer));
-    const actions = node("div", "service-actions");
-    const link = anchor(`${referral.action} ↗`, referral.href, "service-link");
-    link.rel = "sponsored noopener noreferrer";
-    actions.append(link);
-    if (referral.code) {
-      const code = node("span", "referral-code", `Code: ${referral.code}`);
-      actions.append(code, copyButton("Copy code", referral.code, "Referral code copied", "Select and copy the code shown here"));
-    }
-    card.append(actions);
-    fragment.append(card);
-  }
-  els.serviceGrid.replaceChildren(fragment);
-}
-
 function formatSize(size) {
   const bytes = Number(size);
   if (!Number.isFinite(bytes) || bytes <= 0) return null;
@@ -206,7 +182,11 @@ function createCard(app, platform) {
   const iconUrl = safeHttps(app.iconURL);
   if (iconUrl) {
     const image = node("img", "app-icon");
-    image.src = iconUrl;
+    const currentIcon = new URL(iconUrl);
+    if (app.bundleIdentifier === "com.cubbiestream.kyro.rooms" || app.bundleIdentifier === "com.cubbiestream.kyro.tvos") {
+      currentIcon.searchParams.set("v", "kyro-current");
+    }
+    image.src = currentIcon.href;
     image.alt = "";
     image.loading = "lazy";
     image.addEventListener("error", () => image.replaceWith(node("span", "app-icon-fallback", (app.name || "J").trim().slice(0, 1))));
@@ -305,5 +285,4 @@ async function loadCatalogs() {
 }
 
 els.tabs.forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.platform)));
-renderRecommendations();
 loadCatalogs();
