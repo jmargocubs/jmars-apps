@@ -1,5 +1,5 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-5";
-import { resolveTheme } from "./theme.js?v=apps-direct-7";
+import { isHolidaySeason, resolveTheme } from "./theme.js?v=apps-direct-8";
 import { REFERRALS } from "./referrals.js?v=apps-direct-5";
 
 const els = {
@@ -18,14 +18,18 @@ const els = {
 function applyTheme(preference) {
   const theme = resolveTheme(preference);
   document.documentElement.dataset.theme = theme;
-  const colors = { classic: "#f4f2ed", winter: "#15171d", wrigleyville: "#101922" };
+  const colors = { classic: "#f4f2ed", wrigleyville: "#101922" };
   els.themeColor?.setAttribute("content", colors[theme]);
+  document.documentElement.dataset.holiday = String(theme === "wrigleyville" && isHolidaySeason());
   if (els.themePicker) els.themePicker.value = theme;
 }
 
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("jmars-theme"); } catch { /* storage is optional */ }
 applyTheme(savedTheme);
+if (savedTheme === "winter") {
+  try { localStorage.setItem("jmars-theme", "wrigleyville"); } catch { /* storage is optional */ }
+}
 els.themePicker?.addEventListener("change", () => {
   const preference = els.themePicker.value;
   applyTheme(preference);
