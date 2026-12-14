@@ -11,7 +11,7 @@ It does not copy or publish feed files, app source, or IPA assets. Direct downlo
 
 Compact referral bars sit above the catalog; their links, copy, and code are configured in `referrals.js`. The disclosure states that the owner may receive referral rewards. Rakuten's bonus copy includes the current offer window and qualifying-spend terms.
 
-The seasonal Christmas theme combines animated snow, a warm fireplace glow, and warm-white icicle strands with varied hanging drops around all four viewport edges. The Kyro X card uses the current black/red KX icon asset. Visitors can switch to the classic look with the header control. To retire the seasonal theme after the holidays, set `SEASONAL_THEME_ENABLED` to `false` in `theme.js`; the site then uses the classic appearance and hides the toggle. Snow and light animation are reduced for users who request reduced motion.
+The theme picker offers Classic, Christmas, and Wrigleyville looks and persists the visitor's choice. During the holiday season (Nov 20–Jan 7), new visits default to Christmas; otherwise they default to Classic. Christmas combines animated snow, a warm fireplace glow, and warm-white icicle strands around all four viewport edges. Wrigleyville uses original ivy and a waving Fly the W text flag, with a compact 2016 World Series tribute and Cubs-inspired colors; it does not use official logos or imply team affiliation. The Kyro X card uses the current black/red KX icon asset. Motion is reduced for visitors who request reduced motion.
 
 ## Local check
 

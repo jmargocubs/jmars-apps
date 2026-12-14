@@ -1,5 +1,5 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-5";
-import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
+import { resolveTheme } from "./theme.js";
 import { REFERRALS } from "./referrals.js?v=apps-direct-5";
 
 const els = {
@@ -10,7 +10,7 @@ const els = {
   sources: document.querySelector("#source-actions"),
   toast: document.querySelector("#toast"),
   tabs: [...document.querySelectorAll(".platform-tab")],
-  themeToggle: document.querySelector("#theme-toggle"),
+  themePicker: document.querySelector("#theme-picker"),
   themeColor: document.querySelector('meta[name="theme-color"]'),
   referralBars: document.querySelector("#referral-bars"),
 };
@@ -18,20 +18,16 @@ const els = {
 function applyTheme(preference) {
   const theme = resolveTheme(preference);
   document.documentElement.dataset.theme = theme;
-  els.themeColor?.setAttribute("content", theme === "winter" ? "#15171d" : "#f4f2ed");
-  if (els.themeToggle) {
-    els.themeToggle.hidden = !SEASONAL_THEME_ENABLED;
-    els.themeToggle.setAttribute("aria-pressed", String(theme === "winter"));
-    els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas lights off" : "Turn Christmas lights on");
-    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas lights on" : "Christmas lights off";
-  }
+  const colors = { classic: "#f4f2ed", winter: "#15171d", wrigleyville: "#101922" };
+  els.themeColor?.setAttribute("content", colors[theme]);
+  if (els.themePicker) els.themePicker.value = theme;
 }
 
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("jmars-theme"); } catch { /* storage is optional */ }
 applyTheme(savedTheme);
-els.themeToggle?.addEventListener("click", () => {
-  const preference = document.documentElement.dataset.theme === "winter" ? "classic" : "winter";
+els.themePicker?.addEventListener("change", () => {
+  const preference = els.themePicker.value;
   applyTheme(preference);
   try { localStorage.setItem("jmars-theme", preference); } catch { /* storage is optional */ }
 });

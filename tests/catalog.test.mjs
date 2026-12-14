@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL } from "../catalog.js";
-import { resolveTheme, SEASONAL_THEME_ENABLED } from "../theme.js";
+import { defaultTheme, resolveTheme, SEASONAL_THEME_ENABLED, THEME_OPTIONS } from "../theme.js";
 import { REFERRALS } from "../referrals.js";
 
 test("catalog only shows current active iOS and tvOS apps", () => {
@@ -53,9 +53,20 @@ test("release links are derived from the original IPA URL", () => {
 
 test("seasonal theme can be disabled centrally and classic mode remains selectable", () => {
   assert.equal(SEASONAL_THEME_ENABLED, true);
-  assert.equal(resolveTheme(null), "winter");
+  assert.deepEqual(THEME_OPTIONS, ["classic", "winter", "wrigleyville"]);
+  assert.equal(defaultTheme(new Date(2026, 11, 14)), "winter");
+  assert.equal(defaultTheme(new Date(2027, 0, 7)), "winter");
+  assert.equal(defaultTheme(new Date(2026, 10, 19)), "classic");
+  assert.equal(defaultTheme(new Date(2026, 5, 14)), "classic");
+  assert.equal(resolveTheme(null, true, new Date(2026, 11, 14)), "winter");
   assert.equal(resolveTheme("classic"), "classic");
-  assert.equal(resolveTheme(null, false), "classic");
+  assert.equal(resolveTheme("winter", false), "classic");
+  assert.equal(resolveTheme(null, false, new Date(2026, 11, 14)), "classic");
+  assert.equal(resolveTheme("wrigleyville"), "wrigleyville");
+});
+
+test("theme picker persists user-selected Wrigleyville alongside seasonal choices", () => {
+  assert.equal(resolveTheme("wrigleyville", true, new Date(2026, 11, 14)), "wrigleyville");
 });
 
 test("compact referral bars keep owner-approved links and disclosure copy", () => {

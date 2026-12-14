@@ -7,12 +7,13 @@
     <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Jmars Apps</title>
-    <link rel="stylesheet" href="styles.css?v=apps-direct-5">
-    <script type="module" src="app.js?v=apps-direct-5"></script>
+    <link rel="stylesheet" href="styles.css?v=apps-direct-6">
+    <script type="module" src="app.js?v=apps-direct-6"></script>
   </head>
   <body>
     <div class="fireplace-glow" aria-hidden="true"></div>
     <div class="snowfall" aria-hidden="true"></div>
+    <div class="ivy-frame" aria-hidden="true"></div>
     <div class="icicle-frame" aria-hidden="true">
       <div class="icicle-edge top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="icicle-edge bottom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -26,10 +27,21 @@
         <span>Jmars<span class="brand-light"> Apps</span></span>
       </a>
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Turn Christmas lights off">✦ <span>Christmas lights on</span></button>
+        <label class="theme-picker-label" for="theme-picker">Theme</label>
+        <select class="theme-picker" id="theme-picker" aria-label="Choose a theme">
+          <option value="classic">Classic</option>
+          <option value="winter">Christmas</option>
+          <option value="wrigleyville">Wrigleyville</option>
+        </select>
         <a class="header-link" href="https://github.com/jmargocubs">Developer <span aria-hidden="true">↗</span></a>
       </div>
     </header>
+
+    <div class="wrigley-tribute" aria-label="2016 World Series champions tribute">
+      <span>2016 World Series Champions</span>
+      <span class="tribute-divider" aria-hidden="true">·</span>
+      <span>A North Side October to remember</span>
+    </div>
 
     <section class="referral-strip" aria-label="Referral offers">
       <p class="referral-disclosure">Referral links · I may receive rewards.</p>
@@ -57,6 +69,10 @@
 
     <footer class="site-footer">
       <a class="brand footer-brand" href="#apps"><span class="brand-mark" aria-hidden="true">J</span><span>Jmars<span class="brand-light"> Apps</span></span></a>
+      <div class="footer-fan-note">
+        <span class="fly-the-w" role="img" aria-label="Fly the W flag"><span class="flagpole" aria-hidden="true"></span><span class="flag-cloth" aria-hidden="true">W</span></span>
+        <span>Built by a Cubs fan. Go Cubs Go! <small class="affiliation-note">Independent fan site · Not affiliated with the Chicago Cubs or MLB.</small></span>
+      </div>
       <nav class="footer-links" aria-label="Catalog sources">
         <a href="https://jmargocubs.github.io/feather-apps/source.json">iOS source</a>
         <a href="https://jmargocubs.github.io/feather-apps/tvos-source.json">Apple TV source</a>

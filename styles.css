@@ -28,10 +28,10 @@ button { font: inherit; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--cranberry); color: #f0d998; font: italic 700 23px/1 Georgia, serif; }
 .brand-light { color: var(--muted); font-weight: 400; }
 .header-actions { display: flex; align-items: center; gap: 18px; }
-.theme-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; border: 1px solid #6e625c; border-radius: 999px; padding: 0 11px; background: #2a2424; color: #f0d28e; cursor: pointer; font-size: 11px; font-weight: 650; }
-.theme-toggle:hover { border-color: #e3c77b; box-shadow: 0 0 16px #f0d27d30; }
-.theme-toggle:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #d8bd71; outline-offset: 3px; }
-.theme-toggle[hidden] { display: none; }
+.theme-picker-label { color: var(--muted); font-size: 12px; }
+.theme-picker { min-height: 36px; appearance: none; border: 1px solid #786b61; border-radius: 9px; padding: 0 29px 0 11px; background-color: #211e1f; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 13px) 15px, calc(100% - 8px) 15px; background-size: 5px 5px; background-repeat: no-repeat; color: #fff4e6; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.theme-picker:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #d8bd71; outline-offset: 3px; }
+.theme-picker option { background: #211e1f; color: #fff4e6; }
 .header-link { color: var(--muted); text-decoration: none; font-size: 13px; }
 .header-link:hover, .footer-links a:hover { color: var(--gold); }
 
@@ -96,12 +96,24 @@ button { font: inherit; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; padding: 14px 0; border-top: 1px solid var(--line); }
 .footer-brand { font-size: 12px; }
 .footer-brand .brand-mark { width: 27px; height: 27px; border-radius: 9px; font-size: 18px; }
+.footer-fan-note { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+.affiliation-note { display: block; margin-top: 3px; font-size: 9px; }
+.fly-the-w { display: none; position: relative; width: 34px; height: 31px; }
+.flagpole { position: absolute; bottom: 0; left: 3px; width: 2px; height: 29px; border-radius: 2px; background: currentColor; opacity: .7; }
+.flag-cloth { position: absolute; top: 2px; left: 5px; display: grid; width: 26px; height: 19px; place-items: center; clip-path: polygon(0 0, 100% 9%, 86% 100%, 0 75%); background: #1d4b9b; box-shadow: 0 0 8px #d9273f66; color: #fff; font: 800 13px/1 "DM Sans", sans-serif; transform-origin: left center; animation: fly-the-w 1.8s ease-in-out infinite alternate; }
+@keyframes fly-the-w { to { transform: skewY(8deg) scaleX(.86); filter: brightness(1.18); } }
 .footer-links { display: flex; flex-wrap: wrap; gap: 13px; }
 .footer-links a { color: var(--muted); text-decoration: none; font-size: 10px; }
 .toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; transform: translateY(18px); border-radius: 10px; background: var(--cranberry); color: white; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
 .toast.is-visible { transform: translateY(0); opacity: 1; }
 
 .fireplace-glow { position: fixed; z-index: 0; right: 8%; bottom: -30vh; left: 8%; height: 62vh; border-radius: 50%; background: radial-gradient(ellipse, #f57c3a3a 0, #bd49302b 34%, transparent 72%); filter: blur(34px); pointer-events: none; }
+.ivy-frame { display: none; position: fixed; z-index: 1; inset: 4px; pointer-events: none; opacity: .68; }
+.ivy-frame::before, .ivy-frame::after { content: ""; position: absolute; inset: 0; background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; background-size: 38px 18px, 38px 18px, 18px 38px, 18px 38px; }
+.ivy-frame::before { background-image: radial-gradient(ellipse 9px 5px at 7px 7px, #54824c 92%, transparent), radial-gradient(ellipse 9px 5px at 25px 12px, #416d42 92%, transparent), radial-gradient(ellipse 5px 9px at 7px 7px, #54824c 92%, transparent), radial-gradient(ellipse 5px 9px at 12px 25px, #416d42 92%, transparent); }
+.ivy-frame::after { inset: 0; opacity: .38; background-image: linear-gradient(90deg, transparent 0 48%, #9a493f 49% 51%, transparent 52%), linear-gradient(90deg, transparent 0 48%, #9a493f 49% 51%, transparent 52%), linear-gradient(0deg, transparent 0 48%, #9a493f 49% 51%, transparent 52%), linear-gradient(0deg, transparent 0 48%, #9a493f 49% 51%, transparent 52%); }
+.wrigley-tribute { display: none; position: relative; z-index: 2; width: min(1280px, calc(100% - 80px)); margin: 7px auto 0; color: #e5e8ed; font-size: 11px; letter-spacing: .035em; }
+.tribute-divider { padding-inline: 7px; color: #cf394e; }
 /* Roofline-style icicle strands: a continuous pale wire with staggered drops and several warm LEDs per drop. */
 .icicle-frame { position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
 .icicle-edge { position: absolute; }
@@ -183,13 +195,52 @@ html[data-theme="classic"] .theme-toggle { border-color: #ded4c8; background: #f
 html[data-theme="classic"] .platform-tab.is-active { border-color: #d0a68c; background: #713b36; color: #fff6e7; }
 html[data-theme="classic"] .source-link, html[data-theme="classic"] .copy-source { border-color: #d8d2c9; color: #514943; }
 html[data-theme="classic"] .download-link, html[data-theme="classic"] .source-link.primary { background: #713b36; color: #fffefa; }
+html[data-theme="classic"] .theme-picker { border-color: #d8d2c9; background: #fffefa; color: #343b44; }
+html[data-theme="classic"] .theme-picker option { background: #fffefa; color: #343b44; }
+
+html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #101922; --ink: #f3f4f7; --muted: #b9c2cf; --line: #35495d; --gold: #efc55f; --cranberry: #ef5964; --panel: #172738f2; --shadow: 0 15px 34px #050b12a8; }
+html[data-theme="wrigleyville"] body { background: radial-gradient(ellipse at 12% 0%, #244b7c77 0, transparent 42%), radial-gradient(ellipse at 92% 10%, #842b3970 0, transparent 34%), linear-gradient(155deg, #102033, #101922 54%, #0d1820); }
+html[data-theme="wrigleyville"] .fireplace-glow, html[data-theme="wrigleyville"] .snowfall, html[data-theme="wrigleyville"] .icicle-frame { display: none; }
+html[data-theme="wrigleyville"] .ivy-frame { display: block; }
+html[data-theme="wrigleyville"] .brand-mark { background: linear-gradient(145deg, #214d96, #17366c); color: #fff; box-shadow: 0 0 18px #184b9660; }
+html[data-theme="wrigleyville"] .brand-light, html[data-theme="wrigleyville"] .header-link { color: #d5dfeb; }
+html[data-theme="wrigleyville"] .header-link:hover, html[data-theme="wrigleyville"] .footer-links a:hover { color: #efc55f; }
+html[data-theme="wrigleyville"] .theme-picker { border-color: #52657b; background: #17263a; color: #fff; }
+html[data-theme="wrigleyville"] .theme-picker option { background: #17263a; color: #fff; }
+html[data-theme="wrigleyville"] .wrigley-tribute { display: block; }
+html[data-theme="wrigleyville"] .wrigley-tribute { padding: 7px 0; border-top: 1px solid #526c50; border-bottom: 1px solid #526c50; color: #dce7dc; }
+html[data-theme="wrigleyville"] .referral-disclosure { color: #d3dce8; }
+html[data-theme="wrigleyville"] .referral-bar { border-color: #47617c; background: linear-gradient(120deg, #1b3048ee, #1a2737ee); box-shadow: 0 5px 20px #03091255, inset 0 1px #ffffff0b; }
+html[data-theme="wrigleyville"] .referral-name { color: #ff6776; }
+html[data-theme="wrigleyville"] .referral-description { color: #d6dfeb; }
+html[data-theme="wrigleyville"] .referral-bar .copy-source { border-color: #627a97; color: #eef3f9; }
+html[data-theme="wrigleyville"] .referral-bar .copy-source:hover { border-color: #e44c5b; background: #263c5c; }
+html[data-theme="wrigleyville"] .platform-tab.is-active { border-color: #ef5964; background: #b52c41; color: #fff; }
+html[data-theme="wrigleyville"] .app-card { border-color: #425873; background: linear-gradient(145deg, #1b2d41f5, #172738ef); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html[data-theme="wrigleyville"] .app-card:hover { border-color: #dc4654; box-shadow: 0 14px 35px #050b12b0, 0 0 18px #294f8b55; }
+html[data-theme="wrigleyville"] .app-subtitle, html[data-theme="wrigleyville"] .app-description, html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-body, html[data-theme="wrigleyville"] .older-version { color: #c5d0dd; }
+html[data-theme="wrigleyville"] .platform-badge { background: #213c63; color: #f4cf72; }
+html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-details, html[data-theme="wrigleyville"] .history-details, html[data-theme="wrigleyville"] .site-footer { border-color: #35495d; }
+html[data-theme="wrigleyville"] .release-details summary, html[data-theme="wrigleyville"] .history-details summary, html[data-theme="wrigleyville"] .release-body a, html[data-theme="wrigleyville"] .older-version a { color: #efc55f; }
+html[data-theme="wrigleyville"] .source-link, html[data-theme="wrigleyville"] .copy-source { border-color: #536983; color: #eef2f7; }
+html[data-theme="wrigleyville"] .source-link.primary, html[data-theme="wrigleyville"] .download-link { border-color: #e34e5c; background: linear-gradient(135deg, #ce3549, #a9233b); color: #fff; box-shadow: 0 4px 14px #6e182e55; }
+html[data-theme="wrigleyville"] .source-link.primary:hover, html[data-theme="wrigleyville"] .download-link:hover { background: #e04b5a; }
+html[data-theme="wrigleyville"] .catalog-status { color: #c5d0dd; }
+html[data-theme="wrigleyville"] .empty-card { border-color: #60758d; color: #d4deea; }
+html[data-theme="wrigleyville"] .footer-links a { color: #c9d4e1; }
+html[data-theme="wrigleyville"] .footer-fan-note { color: #dce3ec; }
+html[data-theme="wrigleyville"] .fly-the-w { display: inline-block; }
+html[data-theme="wrigleyville"] .flag-cloth { background: linear-gradient(180deg, #234c97 0 52%, #ba2e42 53% 100%); }
+html[data-theme="wrigleyville"] .flag-cloth::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, #ffffff26, transparent 74%); }
 
 @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
   .site-header, .referral-strip, .site-footer, .shell { width: calc(100% - 38px); }
   .site-header { min-height: 68px; }
   .header-actions { gap: 10px; }
-  .theme-toggle { min-height: 32px; padding-inline: 9px; font-size: 10px; }
+  .header-actions { gap: 7px; }
+  .theme-picker-label { display: none; }
+  .theme-picker { max-width: 120px; min-height: 34px; padding-inline: 8px 24px; font-size: 11px; }
   .header-link { font-size: 11px; }
   .referral-strip { padding-top: 8px; }
   .referral-disclosure { margin-bottom: 5px; font-size: 8px; }
@@ -216,10 +267,12 @@ html[data-theme="classic"] .download-link, html[data-theme="classic"] .source-li
   .app-card-top { margin-bottom: 10px; }
   .app-description { min-height: 0; margin-bottom: 10px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 9px; padding-block: 12px 17px; }
+  .wrigley-tribute { width: calc(100% - 38px); font-size: 9px; }
+  .footer-fan-note { font-size: 10px; }
   .footer-links { gap: 11px; }
   .footer-links a { font-size: 9px; }
 }
-@media (max-width: 380px) { .brand { font-size: 14px; gap: 7px; }.brand-mark { width: 30px; height: 30px; }.theme-toggle span { max-width: 82px; overflow: hidden; white-space: nowrap; } }
+@media (max-width: 380px) { .brand { font-size: 14px; gap: 7px; }.brand-mark { width: 30px; height: 30px; }.theme-picker { max-width: 105px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .snowfall { display: none !important; }
