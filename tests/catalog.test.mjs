@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL } from "../catalog.js";
+import { resolveTheme, SEASONAL_THEME_ENABLED } from "../theme.js";
 
 test("platform catalogs keep Apple TV apps out of the iOS listing", () => {
   const result = splitCatalogs(
@@ -29,4 +30,11 @@ test("release links are derived from the original IPA URL", () => {
     repository: "jmargocubs/Kyro",
   });
   assert.equal(releaseLinks("https://example.com/app.ipa"), null);
+});
+
+test("seasonal theme can be disabled centrally and classic mode remains selectable", () => {
+  assert.equal(SEASONAL_THEME_ENABLED, true);
+  assert.equal(resolveTheme(null), "winter");
+  assert.equal(resolveTheme("classic"), "classic");
+  assert.equal(resolveTheme(null, false), "classic");
 });
