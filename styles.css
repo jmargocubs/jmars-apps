@@ -46,7 +46,6 @@ button { font: inherit; }
 .catalog-section { min-height: calc(100vh - 146px); padding: 25px 0 44px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .section-heading h1 { margin: 0; font: 600 clamp(26px, 3vw, 36px)/1.1 Georgia, serif; letter-spacing: -.045em; }
-.catalog-count { margin: 0; color: var(--muted); font: 11px "DM Mono", ui-monospace, monospace; }
 .platform-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
 .platform-tabs { display: flex; align-items: center; gap: 5px; }
 .platform-tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 9px 13px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 650; transition: background .18s ease, border-color .18s ease, color .18s ease; }
@@ -59,6 +58,7 @@ button { font: inherit; }
 .source-link.primary { border-color: #426b4b; background: #315840; color: #f7f7ed; }
 .source-link.primary:hover { background: #416c4e; }
 .catalog-status { min-height: 27px; padding: 10px 2px 4px; color: var(--muted); font-size: 11px; }
+.catalog-status[hidden] { display: none; }
 .catalog-status[data-kind="error"] { color: #a65043; }
 .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding-top: 3px; }
 .app-card { display: flex; min-width: 0; flex-direction: column; padding: 18px; border: 1px solid #dcded8; border-radius: 15px; background: var(--panel); box-shadow: 0 4px 15px rgb(23 36 27 / 5%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
@@ -176,7 +176,6 @@ html[data-theme="classic"] .download-link, html[data-theme="classic"] .source-li
   .catalog-section { min-height: calc(100vh - 132px); padding: 18px 0 30px; }
   .section-heading { margin-bottom: 10px; }
   .section-heading h1 { font-size: 27px; }
-  .catalog-count { font-size: 9px; }
   .platform-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   .platform-tabs { width: 100%; }
   .platform-tab { padding: 8px 10px; font-size: 10px; }

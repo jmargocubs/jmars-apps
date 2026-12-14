@@ -1,10 +1,9 @@
-import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-2";
+import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-3";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
   status: document.querySelector("#catalog-status"),
-  count: document.querySelector("#catalog-count"),
   iosCount: document.querySelector("#ios-count"),
   tvosCount: document.querySelector("#tvos-count"),
   sources: document.querySelector("#source-actions"),
@@ -256,8 +255,7 @@ function render(platform) {
   } else {
     for (const app of cards) els.grid.append(createCard(app, platform));
   }
-  els.count.textContent = `${cards.length} published ${platform === "ios" ? "iPhone / iPad" : "Apple TV"} apps`;
-  els.status.textContent = "Live catalog data. Refresh the page to check for new releases.";
+  els.status.hidden = true;
   els.status.dataset.kind = "ok";
 }
 
@@ -276,9 +274,9 @@ async function loadCatalogs() {
     els.tvosCount.textContent = catalogs.tvos.length;
     render(selectedPlatform);
   } catch {
+    els.status.hidden = false;
     els.status.dataset.kind = "error";
     els.status.textContent = "The live catalog could not be reached. Try again shortly, or open a source feed below.";
-    els.count.textContent = "Catalog temporarily unavailable";
     els.grid.replaceChildren();
     renderSourceActions(selectedPlatform);
   }
