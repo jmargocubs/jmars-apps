@@ -1,5 +1,5 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-5";
-import { resolveTheme } from "./theme.js";
+import { resolveTheme } from "./theme.js?v=apps-direct-6";
 import { REFERRALS } from "./referrals.js?v=apps-direct-5";
 
 const els = {
