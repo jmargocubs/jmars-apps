@@ -1,5 +1,6 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
+import { REFERRALS } from "./referrals.js";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
@@ -12,6 +13,7 @@ const els = {
   tabs: [...document.querySelectorAll(".platform-tab")],
   themeToggle: document.querySelector("#theme-toggle"),
   themeColor: document.querySelector('meta[name="theme-color"]'),
+  serviceGrid: document.querySelector("#service-grid"),
 };
 
 function applyTheme(preference) {
@@ -91,10 +93,10 @@ async function copyText(value) {
   return copied;
 }
 
-function copyButton(label, url) {
+function copyButton(label, value, successMessage = "Source URL copied", failureMessage = "Select and copy the source URL below") {
   const button = node("button", "copy-source", label);
   button.type = "button";
-  button.addEventListener("click", async () => toast(await copyText(url) ? "Source URL copied" : "Select and copy the source URL below"));
+  button.addEventListener("click", async () => toast(await copyText(value) ? successMessage : failureMessage));
   return button;
 }
 
@@ -108,6 +110,28 @@ function renderSourceActions(platform) {
     actions.append(anchor("Add to Feather ↗", `feather://source/${feed}`, "source-link primary", false));
   }
   els.sources.replaceChildren(actions);
+}
+
+function renderRecommendations() {
+  const fragment = document.createDocumentFragment();
+  for (const referral of REFERRALS) {
+    const card = node("article", "service-card");
+    card.append(node("p", "service-label", "Recommended service"));
+    card.append(node("h3", "service-name", referral.name));
+    card.append(node("p", "service-description", referral.description));
+    if (referral.offer) card.append(node("p", "service-offer", referral.offer));
+    const actions = node("div", "service-actions");
+    const link = anchor(`${referral.action} ↗`, referral.href, "service-link");
+    link.rel = "sponsored noopener noreferrer";
+    actions.append(link);
+    if (referral.code) {
+      const code = node("span", "referral-code", `Code: ${referral.code}`);
+      actions.append(code, copyButton("Copy code", referral.code, "Referral code copied", "Select and copy the code shown here"));
+    }
+    card.append(actions);
+    fragment.append(card);
+  }
+  els.serviceGrid.replaceChildren(fragment);
 }
 
 function formatSize(size) {
@@ -281,4 +305,5 @@ async function loadCatalogs() {
 }
 
 els.tabs.forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.platform)));
+renderRecommendations();
 loadCatalogs();

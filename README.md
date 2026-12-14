@@ -11,6 +11,8 @@ It does not copy or publish feed files, app source, or IPA assets. Direct downlo
 
 The seasonal winter theme is CSS-only decoration around the unchanged live catalog. Visitors can switch to the classic look with the header control. To retire the seasonal theme after the holidays, set `SEASONAL_THEME_ENABLED` to `false` in `theme.js`; the site then uses the classic appearance and hides the toggle. Snow and light animations are suppressed for users who request reduced motion.
 
+Referral cards are managed in `referrals.js`. The page discloses that the owner may receive referral rewards; review offer details and service terms before changing those entries.
+
 ## Local check
 
 ```sh
