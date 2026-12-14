@@ -3,7 +3,7 @@ export const REFERRALS = [
     id: "rakuten",
     name: "Rakuten",
     href: "https://www.rakuten.com/r/DAVIDB9459?eeid=44971",
-    description: "Cashback shopping.",
+    description: "Spend $50 in qualifying purchases within 90 days for a $50 bonus, plus cashback. Offer through Dec 31, 2026; terms apply.",
     action: "Shop",
   },
   {

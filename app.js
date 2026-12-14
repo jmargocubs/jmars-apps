@@ -1,6 +1,6 @@
-import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-4";
+import { IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-5";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
-import { REFERRALS } from "./referrals.js?v=apps-direct-4";
+import { REFERRALS } from "./referrals.js?v=apps-direct-5";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
@@ -22,8 +22,8 @@ function applyTheme(preference) {
   if (els.themeToggle) {
     els.themeToggle.hidden = !SEASONAL_THEME_ENABLED;
     els.themeToggle.setAttribute("aria-pressed", String(theme === "winter"));
-    els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas scene off" : "Turn Christmas scene on");
-    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas scene on" : "Christmas scene off";
+    els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas lights off" : "Turn Christmas lights on");
+    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas lights on" : "Christmas lights off";
   }
 }
 
@@ -199,14 +199,11 @@ function createCard(app, platform) {
   const card = node("article", "app-card");
   const top = node("div", "app-card-top");
   const identity = node("div", "app-identity");
-  const iconUrl = safeHttps(app.iconURL);
+  const isCurrentKyroX = app.bundleIdentifier === "com.cubbiestream.kyro.rooms" || app.bundleIdentifier === "com.cubbiestream.kyro.tvos";
+  const iconUrl = isCurrentKyroX ? KYRO_X_CURRENT_ICON_URL : safeHttps(app.iconURL);
   if (iconUrl) {
     const image = node("img", "app-icon");
-    const currentIcon = new URL(iconUrl);
-    if (app.bundleIdentifier === "com.cubbiestream.kyro.rooms" || app.bundleIdentifier === "com.cubbiestream.kyro.tvos") {
-      currentIcon.searchParams.set("v", "kyro-current");
-    }
-    image.src = currentIcon.href;
+    image.src = iconUrl;
     image.alt = "";
     image.loading = "lazy";
     image.addEventListener("error", () => image.replaceWith(node("span", "app-icon-fallback", (app.name || "J").trim().slice(0, 1))));

@@ -9,9 +9,9 @@ The page reads the existing public catalogs at runtime and lists only the active
 
 It does not copy or publish feed files, app source, or IPA assets. Direct download links and catalog links are rendered from the live feed metadata. Release notes are fetched on demand from the GitHub Releases API based on each feed's current download URL. Keeping the source feed URLs and their hosting repository unchanged preserves existing compatible clients.
 
-Compact referral bars sit above the catalog; their links, copy, and code are configured in `referrals.js`. The disclosure states that the owner may receive referral rewards.
+Compact referral bars sit above the catalog; their links, copy, and code are configured in `referrals.js`. The disclosure states that the owner may receive referral rewards. Rakuten's bonus copy includes the current offer window and qualifying-spend terms.
 
-The seasonal Christmas theme combines animated snow with a warm fireplace glow and cranberry/gold accents. Visitors can switch to the classic look with the header control. To retire the seasonal theme after the holidays, set `SEASONAL_THEME_ENABLED` to `false` in `theme.js`; the site then uses the classic appearance and hides the toggle. Snow is suppressed for users who request reduced motion.
+The seasonal Christmas theme combines animated snow, a warm fireplace glow, and warm-white icicle strands with varied hanging drops around all four viewport edges. The Kyro X card uses the current black/red KX icon asset. Visitors can switch to the classic look with the header control. To retire the seasonal theme after the holidays, set `SEASONAL_THEME_ENABLED` to `false` in `theme.js`; the site then uses the classic appearance and hides the toggle. Snow and light animation are reduced for users who request reduced motion.
 
 ## Local check
 

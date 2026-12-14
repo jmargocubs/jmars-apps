@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL } from "../catalog.js";
+import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL } from "../catalog.js";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "../theme.js";
 import { REFERRALS } from "../referrals.js";
 
@@ -33,6 +33,7 @@ test("catalog only shows current active iOS and tvOS apps", () => {
 test("catalogs stay pointed to the original compatible feed endpoints", () => {
   assert.equal(IOS_SOURCE_URL, "https://jmargocubs.github.io/feather-apps/source.json");
   assert.equal(TVOS_SOURCE_URL, "https://jmargocubs.github.io/feather-apps/tvos-source.json");
+  assert.equal(KYRO_X_CURRENT_ICON_URL, "assets/kyro-x-current.png?v=red-kx");
 });
 
 test("latest version uses the catalog's current head build", () => {
@@ -67,4 +68,8 @@ test("compact referral bars keep owner-approved links and disclosure copy", () =
   assert.match(muse.description, /within 48 hours/);
   assert.match(muse.description, /1 billion Muse tokens each/);
   assert.match(muse.description, /offer terms apply/);
+  const rakuten = REFERRALS.find((item) => item.id === "rakuten");
+  assert.match(rakuten.description, /Spend \$50 in qualifying purchases within 90 days/);
+  assert.match(rakuten.description, /\$50 bonus, plus cashback/);
+  assert.match(rakuten.description, /Dec 31, 2026/);
 });

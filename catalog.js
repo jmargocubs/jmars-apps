@@ -1,5 +1,6 @@
 export const IOS_SOURCE_URL = "https://jmargocubs.github.io/feather-apps/source.json";
 export const TVOS_SOURCE_URL = "https://jmargocubs.github.io/feather-apps/tvos-source.json";
+export const KYRO_X_CURRENT_ICON_URL = "assets/kyro-x-current.png?v=red-kx";
 
 // Keep the public page focused on the apps currently in active development.
 // Experimental builds, migration utilities, and retired products remain in
