@@ -1,5 +1,6 @@
-import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-3";
+import { IOS_SOURCE_URL, TVOS_SOURCE_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-4";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "./theme.js";
+import { REFERRALS } from "./referrals.js?v=apps-direct-4";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
@@ -11,17 +12,18 @@ const els = {
   tabs: [...document.querySelectorAll(".platform-tab")],
   themeToggle: document.querySelector("#theme-toggle"),
   themeColor: document.querySelector('meta[name="theme-color"]'),
+  referralBars: document.querySelector("#referral-bars"),
 };
 
 function applyTheme(preference) {
   const theme = resolveTheme(preference);
   document.documentElement.dataset.theme = theme;
-  els.themeColor?.setAttribute("content", theme === "winter" ? "#102019" : "#f4f2ed");
+  els.themeColor?.setAttribute("content", theme === "winter" ? "#15171d" : "#f4f2ed");
   if (els.themeToggle) {
     els.themeToggle.hidden = !SEASONAL_THEME_ENABLED;
     els.themeToggle.setAttribute("aria-pressed", String(theme === "winter"));
-    els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas lights off" : "Turn Christmas lights on");
-    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas lights on" : "Christmas lights off";
+    els.themeToggle.setAttribute("aria-label", theme === "winter" ? "Turn Christmas scene off" : "Turn Christmas scene on");
+    els.themeToggle.querySelector("span").textContent = theme === "winter" ? "Christmas scene on" : "Christmas scene off";
   }
 }
 
@@ -107,6 +109,25 @@ function renderSourceActions(platform) {
     actions.append(anchor("Add to Feather ↗", `feather://source/${feed}`, "source-link primary", false));
   }
   els.sources.replaceChildren(actions);
+}
+
+function renderReferralBars() {
+  const fragment = document.createDocumentFragment();
+  for (const referral of REFERRALS) {
+    const bar = node("div", `referral-bar referral-${referral.id}`);
+    const link = node("a", "referral-main");
+    link.href = referral.href;
+    link.target = "_blank";
+    link.rel = "sponsored noopener noreferrer";
+    link.append(node("strong", "referral-name", `${referral.name} ↗`));
+    link.append(node("span", "referral-description", referral.description));
+    bar.append(link);
+    if (referral.code) {
+      bar.append(copyButton("Copy code", referral.code, "Referral code copied", "Select and copy the code shown here"));
+    }
+    fragment.append(bar);
+  }
+  els.referralBars.replaceChildren(fragment);
 }
 
 function formatSize(size) {
@@ -283,4 +304,5 @@ async function loadCatalogs() {
 }
 
 els.tabs.forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.platform)));
+renderReferralBars();
 loadCatalogs();

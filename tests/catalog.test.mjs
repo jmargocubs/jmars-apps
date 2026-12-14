@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE_URL } from "../catalog.js";
 import { resolveTheme, SEASONAL_THEME_ENABLED } from "../theme.js";
+import { REFERRALS } from "../referrals.js";
 
 test("catalog only shows current active iOS and tvOS apps", () => {
   const result = splitCatalogs(
@@ -54,4 +55,16 @@ test("seasonal theme can be disabled centrally and classic mode remains selectab
   assert.equal(resolveTheme(null), "winter");
   assert.equal(resolveTheme("classic"), "classic");
   assert.equal(resolveTheme(null, false), "classic");
+});
+
+test("compact referral bars keep owner-approved links and disclosure copy", () => {
+  assert.deepEqual(REFERRALS.map(({ id, href }) => [id, href]), [
+    ["rakuten", "https://www.rakuten.com/r/DAVIDB9459?eeid=44971"],
+    ["muse", "https://muse.ai/join"],
+  ]);
+  const muse = REFERRALS.find((item) => item.id === "muse");
+  assert.equal(muse.code, "WNY767");
+  assert.match(muse.description, /within 48 hours/);
+  assert.match(muse.description, /1 billion Muse tokens each/);
+  assert.match(muse.description, /offer terms apply/);
 });
