@@ -7,22 +7,15 @@
     <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Jmars Apps</title>
-    <link rel="stylesheet" href="styles.css?v=apps-direct-11">
+    <link rel="stylesheet" href="styles.css?v=wrigley-wall-12">
     <script type="module" src="app.js?v=apps-direct-8"></script>
   </head>
   <body>
     <div class="fireplace-glow" aria-hidden="true"></div>
     <div class="snowfall" aria-hidden="true"></div>
-    <div class="ivy-frame" aria-hidden="true">
-      <span class="ivy-edge top"></span><span class="ivy-edge bottom"></span>
-      <span class="ivy-edge left"></span><span class="ivy-edge right"></span>
-    </div>
-    <div class="icicle-frame" aria-hidden="true">
-      <span class="icicle-edge top"></span><span class="icicle-edge bottom"></span>
-      <span class="icicle-edge left"></span><span class="icicle-edge right"></span>
-    </div>
 
     <header class="site-header">
+      <span class="icicle-lights" aria-hidden="true"></span>
       <a class="brand" href="#apps" aria-label="Jmars Apps">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span>Jmars<span class="brand-light"> Apps</span></span>
@@ -36,11 +29,6 @@
         <a class="header-link" href="https://github.com/jmargocubs">Developer <span aria-hidden="true">↗</span></a>
       </div>
     </header>
-
-    <section class="referral-strip" aria-label="Referral offers">
-      <p class="referral-disclosure">Referral links · I may receive rewards.</p>
-      <div id="referral-bars" class="referral-bars"></div>
-    </section>
 
     <main id="apps" class="shell">
       <section class="catalog-section" aria-labelledby="catalog-title">
@@ -63,6 +51,14 @@
 
         <div id="catalog-status" class="catalog-status" role="status" hidden></div>
         <div id="platform-panel" class="app-grid" role="tabpanel" aria-labelledby="tab-ios"></div>
+      </section>
+
+      <section class="referral-strip" aria-label="Referral offers">
+        <div class="referral-heading">
+          <h2>Recommended services</h2>
+          <p class="referral-disclosure">I may receive referral rewards if you use these links.</p>
+        </div>
+        <div id="referral-bars" class="referral-bars"></div>
       </section>
     </main>
 

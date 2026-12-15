@@ -2,10 +2,10 @@
   color-scheme: light;
   --paper: #f4f2ed;
   --ink: #20231f;
-  --muted: #70756d;
-  --line: #dadbd3;
+  --muted: #626960;
+  --line: #d7d9d1;
   --gold: #a97739;
-  --cranberry: #713b36;
+  --red: #713b36;
   --panel: #fffefa;
   --shadow: 0 12px 32px rgb(24 34 27 / 9%);
 }
@@ -22,233 +22,183 @@ body {
 }
 a { color: inherit; }
 button { font: inherit; }
-.site-header, .referral-strip, .site-footer, .shell { position: relative; z-index: 2; width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
+.site-header, .site-footer, .shell { position: relative; z-index: 2; width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
 .site-header { display: flex; align-items: center; justify-content: space-between; min-height: 76px; border-bottom: 1px solid var(--line); }
+.brand, .header-actions { position: relative; z-index: 1; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 17px; font-weight: 700; letter-spacing: -.045em; }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--cranberry); color: #f0d998; font: italic 700 23px/1 Georgia, serif; }
-.brand-light { color: var(--muted); font-weight: 400; }
-.header-actions { display: flex; align-items: center; gap: 18px; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--red); color: #fff3d5; font: italic 700 23px/1 Georgia, serif; }
+.brand-light { color: var(--muted); font-weight: 450; }
+.header-actions { display: flex; align-items: center; gap: 16px; }
 .theme-picker-label { color: var(--muted); font-size: 12px; }
-.theme-picker { min-height: 36px; appearance: none; border: 1px solid #786b61; border-radius: 9px; padding: 0 29px 0 11px; background-color: #211e1f; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 13px) 15px, calc(100% - 8px) 15px; background-size: 5px 5px; background-repeat: no-repeat; color: #fff4e6; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-.theme-picker:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #d8bd71; outline-offset: 3px; }
-.theme-picker option { background: #211e1f; color: #fff4e6; }
+.theme-picker { min-height: 38px; appearance: none; border: 1px solid #81796e; border-radius: 9px; padding: 0 30px 0 12px; background-color: var(--panel); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 14px) 16px, calc(100% - 9px) 16px; background-size: 5px 5px; background-repeat: no-repeat; color: #273440; font-family: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.theme-picker:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #e7bb55; outline-offset: 3px; }
+.theme-picker option { background: #fffefa; color: #20231f; }
 .header-link { color: var(--muted); text-decoration: none; font-size: 13px; }
 .header-link:hover, .footer-links a:hover { color: var(--gold); }
 
-/* Compact affiliate links stay above the apps without becoming another section. */
-.referral-strip { padding: 11px 0 0; }
-.referral-disclosure { margin: 0 0 6px; color: var(--muted); font-size: 9px; letter-spacing: .02em; }
-.referral-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.referral-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; min-height: 43px; padding: 8px 11px; border: 1px solid #ded8ce; border-radius: 10px; background: #fffefa; box-shadow: 0 3px 12px rgb(60 42 30 / 4%); }
-.referral-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
-.referral-name { color: var(--cranberry); font-size: 12px; white-space: nowrap; }
-.referral-description { color: var(--muted); font-size: 10px; line-height: 1.35; }
-.referral-bar .copy-source { flex: 0 0 auto; min-height: 29px; border-color: #d4c8b9; padding: 0 8px; color: #6b5144; font-size: 9px; }
-.referral-bar .copy-source:hover { border-color: #b18b61; background: #f6efe5; }
-
-.catalog-section { position: relative; isolation: isolate; min-height: calc(100vh - 146px); padding: 19px 0 44px; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.section-heading h1 { margin: 0; font: 600 clamp(26px, 3vw, 36px)/1.1 Georgia, serif; letter-spacing: -.045em; }
-.platform-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
-.platform-tabs { display: flex; align-items: center; gap: 5px; }
-.platform-tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 9px 13px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 650; transition: background .18s ease, border-color .18s ease, color .18s ease; }
-.platform-tab span { font: 10px "DM Mono", ui-monospace, monospace; opacity: .65; }
-.platform-tab:hover { color: var(--ink); }
-.platform-tab.is-active { border-color: #b57a61; background: #733d37; color: #fff6e7; }
-.source-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
-.source-link, .copy-source { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; border: 1px solid #74655e; border-radius: 8px; padding: 0 10px; background: transparent; color: var(--ink); text-decoration: none; font-size: 10px; font-weight: 650; cursor: pointer; transition: .18s ease; }
-.source-link:hover, .copy-source:hover { border-color: #c09671; background: #ffffff14; }
-.source-link.primary { border-color: #8c4d3b; background: #793d33; color: #fff7ec; }
-.source-link.primary:hover { background: #985541; }
+.catalog-section { position: relative; min-height: calc(100vh - 146px); padding: 26px 0 38px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-heading h1 { margin: 0; font: 700 clamp(30px, 3vw, 38px)/1.05 Georgia, serif; letter-spacing: -.04em; }
+.wrigley-tribute { display: none; flex: 0 0 auto; align-items: center; gap: 9px; border: 1px solid #d9b85c; border-left: 5px solid #c73b4b; border-radius: 6px; padding: 7px 11px; background: linear-gradient(110deg, #173d75, #102841 72%, #812c39); color: #fff; box-shadow: 0 4px 14px #08111e88; }
+.scoreboard-kicker { padding-right: 8px; border-right: 1px solid #f1d17b; color: #ffdc72; font: 700 9px/1.3 "DM Mono", ui-monospace, monospace; letter-spacing: .1em; white-space: nowrap; }
+.wrigley-tribute strong { color: #fff; font-size: 11px; letter-spacing: .025em; white-space: nowrap; }
+.scoreboard-note { display: none; }
+.platform-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 13px; border-bottom: 1px solid var(--line); }
+.platform-tabs { display: flex; align-items: center; gap: 6px; }
+.platform-tab { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; border: 1px solid #8c9188; border-radius: 999px; padding: 8px 14px; background: #fffefa; color: #3b453d; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.platform-tab span { color: currentColor; font: 11px "DM Mono", ui-monospace, monospace; opacity: .8; }
+.platform-tab:hover { border-color: #a97739; }
+.platform-tab.is-active { border-color: #713b36; background: #713b36; color: #fff; }
+.source-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.source-link, .copy-source { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; border: 1px solid #81796e; border-radius: 8px; padding: 0 11px; background: #fffefa; color: #293844; text-decoration: none; font-size: 10px; font-weight: 700; cursor: pointer; transition: .18s ease; }
+.source-link:hover, .copy-source:hover { border-color: #b99459; background: #f5ead9; }
+.source-link.primary { border-color: #713b36; background: #713b36; color: #fff; }
+.source-link.primary:hover { background: #8c4d3b; }
 .catalog-status { min-height: 27px; padding: 10px 2px 4px; color: var(--muted); font-size: 11px; }
 .catalog-status[hidden] { display: none; }
 .catalog-status[data-kind="error"] { color: #a65043; }
-.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding-top: 3px; }
-.app-card { display: flex; min-width: 0; flex-direction: column; padding: 18px; border: 1px solid #dcded8; border-radius: 15px; background: var(--panel); box-shadow: 0 4px 15px rgb(23 36 27 / 5%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 15px; }
+.app-card { display: flex; min-width: 0; flex-direction: column; padding: 18px; border: 1px solid #d5d8d1; border-radius: 13px; background: var(--panel); box-shadow: 0 4px 15px rgb(23 36 27 / 7%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .app-card:hover { transform: translateY(-2px); border-color: #b98a65; box-shadow: var(--shadow); }
 .app-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
 .app-identity { display: flex; align-items: center; min-width: 0; gap: 11px; }
 .app-icon, .app-icon-fallback { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 13px; object-fit: cover; background: #e9e9e1; }
-.app-icon-fallback { display: grid; place-items: center; color: var(--cranberry); font: italic 700 22px Georgia, serif; }
+.app-icon-fallback { display: grid; place-items: center; color: var(--red); font: italic 700 22px Georgia, serif; }
 .app-name { margin: 0; font-size: 16px; line-height: 1.25; letter-spacing: -.03em; }
 .app-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
-.platform-badge { flex: 0 0 auto; padding: 5px 7px; border-radius: 99px; background: #f0e7db; color: #785642; font: 500 9px "DM Mono", ui-monospace, monospace; text-transform: uppercase; }
-.app-description { min-height: 58px; margin: 0 0 13px; color: #62685f; font-size: 11px; line-height: 1.55; }
-.release-meta { display: flex; flex-wrap: wrap; gap: 5px 10px; padding: 10px 0; border-top: 1px solid #e5e5de; border-bottom: 1px solid #e5e5de; color: #6c7268; font: 9px "DM Mono", ui-monospace, monospace; }
-.release-meta strong { color: var(--ink); font-weight: 500; }
+.platform-badge { flex: 0 0 auto; padding: 5px 7px; border-radius: 99px; background: #f0e7db; color: #62452f; font: 600 9px "DM Mono", ui-monospace, monospace; text-transform: uppercase; }
+.app-description { min-height: 58px; margin: 0 0 13px; color: #525a53; font-size: 11px; line-height: 1.55; }
+.release-meta { display: flex; flex-wrap: wrap; gap: 5px 10px; padding: 10px 0; border-top: 1px solid #e1e3dd; border-bottom: 1px solid #e1e3dd; color: #535b54; font: 9px "DM Mono", ui-monospace, monospace; }
+.release-meta strong { color: var(--ink); font-weight: 650; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 8px; }
-.download-link { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 38px; border-radius: 8px; padding: 0 11px; background: linear-gradient(135deg, #884636, #733a32); color: #fffefa; text-decoration: none; font-size: 11px; font-weight: 650; transition: background .18s ease; }
-.download-link:hover { background: #a0543e; }
+.download-link { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 40px; border: 1px solid #713b36; border-radius: 8px; padding: 0 11px; background: #713b36; color: #fff; text-decoration: none; font-size: 11px; font-weight: 700; transition: background .18s ease; }
+.download-link:hover { background: #8c4d3b; }
 .download-link:focus-visible, .source-link:focus-visible, .copy-source:focus-visible { outline: 3px solid #d3a97c; outline-offset: 3px; }
-.release-details, .history-details { border-top: 1px solid #e5e5de; }
-.release-details summary, .history-details summary { padding: 9px 0 3px; color: var(--cranberry); cursor: pointer; list-style: none; font-size: 10px; font-weight: 700; }
+.release-details, .history-details { border-top: 1px solid #e1e3dd; }
+.release-details summary, .history-details summary { padding: 9px 0 3px; color: #673b35; cursor: pointer; list-style: none; font-size: 10px; font-weight: 750; }
 .release-details summary::-webkit-details-marker, .history-details summary::-webkit-details-marker { display: none; }
 .release-details summary::after, .history-details summary::after { content: "+"; float: right; font: 13px "DM Mono", ui-monospace, monospace; }
 .release-details[open] summary::after, .history-details[open] summary::after { content: "−"; }
-.release-body { padding: 6px 0 10px; color: #62685f; font-size: 10px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.release-body a, .older-version a { color: var(--cranberry); font-weight: 650; }
+.release-body { padding: 6px 0 10px; color: #525a53; font-size: 10px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.release-body a, .older-version a { color: #673b35; font-weight: 700; }
 .release-body .release-link { display: inline-block; margin-top: 7px; }
 .history-details { margin-top: 2px; }
 .older-list { display: grid; gap: 8px; padding: 7px 0 2px; }
-.older-version { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px; color: #74796f; font: 9px "DM Mono", ui-monospace, monospace; }
+.older-version { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px; color: #535b54; font: 9px "DM Mono", ui-monospace, monospace; }
 .older-links { display: flex; gap: 9px; }
 .empty-card { grid-column: 1 / -1; padding: 24px; border: 1px dashed #80917f; border-radius: 13px; color: var(--muted); text-align: center; font-size: 13px; }
+
+.referral-strip { display: grid; grid-template-columns: minmax(190px, .65fr) minmax(0, 1.8fr); align-items: center; gap: 18px; margin: 0 0 38px; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #fffefa; box-shadow: 0 5px 20px rgb(16 24 31 / 6%); }
+.referral-heading h2 { margin: 0 0 5px; font: 700 20px/1.15 Georgia, serif; letter-spacing: -.025em; }
+.referral-disclosure { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.referral-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.referral-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; min-height: 78px; padding: 12px; border: 1px solid #d8dbd4; border-radius: 10px; background: #f8f7f3; }
+.referral-main { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; text-decoration: none; }
+.referral-name { color: #283c57; font-size: 13px; white-space: nowrap; }
+.referral-description { color: #555e57; font-size: 10px; line-height: 1.45; }
+.referral-bar .copy-source { flex: 0 0 auto; min-height: 32px; padding: 0 9px; font-size: 9px; }
+
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; padding: 14px 0; border-top: 1px solid var(--line); }
 .footer-brand { font-size: 12px; }
 .footer-brand .brand-mark { width: 27px; height: 27px; border-radius: 9px; font-size: 18px; }
-.footer-fan-note { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
-.affiliation-note { display: block; margin-top: 3px; font-size: 9px; }
+.footer-fan-note { display: inline-flex; align-items: center; gap: 8px; color: #343d37; font-size: 11px; }
+.affiliation-note { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
 .fly-the-w { display: none; position: relative; width: 34px; height: 31px; }
 .flagpole { position: absolute; bottom: 0; left: 3px; width: 2px; height: 29px; border-radius: 2px; background: currentColor; opacity: .7; }
 .flag-cloth { position: absolute; top: 2px; left: 5px; display: grid; width: 26px; height: 19px; place-items: center; clip-path: polygon(0 0, 100% 9%, 86% 100%, 0 75%); background: #1d4b9b; box-shadow: 0 0 8px #d9273f66; color: #fff; font: 800 13px/1 "DM Sans", sans-serif; transform-origin: left center; animation: fly-the-w 1.8s ease-in-out infinite alternate; }
 @keyframes fly-the-w { to { transform: skewY(8deg) scaleX(.86); filter: brightness(1.18); } }
 .footer-links { display: flex; flex-wrap: wrap; gap: 13px; }
-.footer-links a { color: var(--muted); text-decoration: none; font-size: 10px; }
-.toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; transform: translateY(18px); border-radius: 10px; background: var(--cranberry); color: white; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
+.footer-links a { color: #555e57; text-decoration: none; font-size: 10px; }
+.toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; transform: translateY(18px); border-radius: 10px; background: #173d75; color: #fff; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
 .toast.is-visible { transform: translateY(0); opacity: 1; }
 
-.fireplace-glow { position: fixed; z-index: 0; right: 8%; bottom: -30vh; left: 8%; height: 62vh; border-radius: 50%; background: radial-gradient(ellipse, #f57c3a3a 0, #bd49302b 34%, transparent 72%); filter: blur(34px); pointer-events: none; }
-.ivy-frame { display: none; position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
-.ivy-edge { position: absolute; display: block; background-repeat: repeat; }
-.ivy-edge.top, .ivy-edge.bottom { right: 0; left: 0; height: 54px; background-image: url("assets/wrigley-ivy-horizontal.svg"); background-size: 200px 54px; }
-.ivy-edge.top { top: 0; }
-.ivy-edge.bottom { bottom: 0; transform: scaleY(-1); }
-.ivy-edge.left, .ivy-edge.right { top: 48px; bottom: 48px; width: 54px; background-image: url("assets/wrigley-ivy-vertical.svg"); background-size: 54px 200px; }
-.ivy-edge.left { left: 0; }
-.ivy-edge.right { right: 0; transform: scaleX(-1); }
-.wrigley-tribute { display: none; flex: 0 0 auto; align-items: center; gap: 9px; border: 1px solid #bd7062; border-left: 5px solid #cf3448; border-radius: 7px; padding: 6px 10px; background: linear-gradient(110deg, #173d75f2, #152a48f2 72%, #7d3037e8); color: #f6f3ed; box-shadow: 0 4px 14px #09121e8c; }
-.scoreboard-kicker { padding-right: 8px; border-right: 1px solid #e4bd70a6; color: #f2cf7a; font: 700 9px/1.3 "DM Mono", ui-monospace, monospace; letter-spacing: .12em; white-space: nowrap; }
-.wrigley-tribute strong { color: #fff; font-size: 11px; letter-spacing: .035em; white-space: nowrap; }
-.scoreboard-note { display: none; color: #d4deea; font: 9px "DM Mono", ui-monospace, monospace; }
-/* A restrained, original icicle-light motif follows the full perimeter without competing with the ivy. */
-.icicle-frame { display: none; position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
-.icicle-edge { position: absolute; display: block; background-image: url("assets/wrigley-icicle.svg"); background-repeat: repeat; }
-.icicle-edge.top, .icicle-edge.bottom { right: 0; left: 0; height: 44px; background-size: 240px 44px; }
-.icicle-edge.top { top: 0; }
-.icicle-edge.bottom { bottom: 0; transform: scaleY(-1); }
-.icicle-edge.left, .icicle-edge.right { top: 44px; bottom: 44px; width: 44px; background-size: 44px 240px; }
-.icicle-edge.left { left: 0; }
-.icicle-edge.right { right: 0; transform: scaleX(-1); }
-.snowfall { position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; opacity: .58; }
-.snowfall::before, .snowfall::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(2px 2px at 24px 32px, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 118px 167px, #fff6e7 98%, transparent), radial-gradient(2px 2px at 211px 91px, #fff 98%, transparent), radial-gradient(1px 1px at 302px 224px, #fff 98%, transparent), radial-gradient(2px 2px at 74px 218px, #fff 98%, transparent), radial-gradient(1px 1px at 256px 18px, #fff 98%, transparent); background-size: 360px 280px; animation: snowfall 30s linear infinite; }
-.snowfall::after { background-size: 490px 360px; opacity: .75; animation-duration: 47s; animation-delay: -19s; }
-@keyframes snowfall { to { transform: translateY(100%); } }
-
-html[data-theme="winter"] { color-scheme: dark; --paper: #15171d; --ink: #f6efe6; --muted: #c2b7ae; --line: #584a47; --gold: #efc27c; --cranberry: #d08b72; --panel: #252126e8; --shadow: 0 15px 34px #0007; }
-html[data-theme="winter"] body { background: radial-gradient(ellipse at 50% 108%, #c35d2d40 0, transparent 38%), radial-gradient(ellipse at 8% 35%, #8f34383d 0, transparent 35%), radial-gradient(ellipse at 95% 62%, #b17a4230 0, transparent 32%), linear-gradient(145deg, #101722, #21191a 57%, #151922); }
-html[data-theme="winter"] .brand-mark { background: linear-gradient(145deg, #8b4137, #522c32); color: #f4d891; box-shadow: 0 0 22px #d2764936; }
-html[data-theme="winter"] .brand-light, html[data-theme="winter"] .header-link { color: #d2c5bb; }
-html[data-theme="winter"] .header-link:hover, html[data-theme="winter"] .footer-links a:hover { color: #f1cf8a; }
-html[data-theme="winter"] .referral-disclosure { color: #d0c2b7; }
-html[data-theme="winter"] .referral-bar { border-color: #65534b; background: linear-gradient(120deg, #2e2524ed, #282327ed); box-shadow: 0 5px 20px #0003, inset 0 1px #fae5c40d; }
-html[data-theme="winter"] .referral-name { color: #f0c782; }
-html[data-theme="winter"] .referral-description { color: #d4c8be; }
-html[data-theme="winter"] .referral-bar .copy-source { border-color: #876c58; color: #f1dfc7; }
-html[data-theme="winter"] .referral-bar .copy-source:hover { border-color: #d7aa72; background: #614233; }
-html[data-theme="winter"] .app-grid { position: relative; z-index: 2; }
-html[data-theme="winter"] .app-card { border-color: #62544f; background: linear-gradient(145deg, #282326f0, #211e24ed); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-html[data-theme="winter"] .app-card:hover { border-color: #bd8a67; box-shadow: 0 14px 35px #0007, 0 0 20px #c0754a26; }
-html[data-theme="winter"] .app-icon, html[data-theme="winter"] .app-icon-fallback { background: #343036; }
-html[data-theme="winter"] .app-subtitle, html[data-theme="winter"] .app-description, html[data-theme="winter"] .release-meta, html[data-theme="winter"] .release-body, html[data-theme="winter"] .older-version { color: #d2c6bc; }
-html[data-theme="winter"] .platform-badge { background: #4a3330; color: #f0ca8a; }
-html[data-theme="winter"] .release-meta, html[data-theme="winter"] .release-details, html[data-theme="winter"] .history-details { border-color: #574a46; }
-html[data-theme="winter"] .release-details summary, html[data-theme="winter"] .history-details summary, html[data-theme="winter"] .release-body a, html[data-theme="winter"] .older-version a { color: #efc27c; }
-html[data-theme="winter"] .source-link, html[data-theme="winter"] .copy-source { border-color: #74615a; color: #f1e7db; }
-html[data-theme="winter"] .source-link:hover, html[data-theme="winter"] .copy-source:hover { border-color: #d5a66e; background: #49322d55; }
-html[data-theme="winter"] .source-link.primary, html[data-theme="winter"] .download-link { border-color: #a25c45; background: linear-gradient(135deg, #914d39, #733b34); color: #fff6e7; box-shadow: 0 4px 14px #672b2244; }
-html[data-theme="winter"] .source-link.primary:hover, html[data-theme="winter"] .download-link:hover { background: #a95d42; }
-html[data-theme="winter"] .catalog-status { color: #d2c6bc; }
-html[data-theme="winter"] .catalog-status[data-kind="error"] { color: #ffc0a8; }
-html[data-theme="winter"] .empty-card { border-color: #77635a; color: #ded2c8; }
-html[data-theme="winter"] .site-footer { border-color: #554846; }
-html[data-theme="winter"] .footer-links a { color: #cbbdb2; }
-html[data-theme="classic"] .fireplace-glow, html[data-theme="classic"] .snowfall, html[data-theme="classic"] .icicle-frame, html[data-theme="classic"] .ivy-frame { display: none; }
-html[data-theme="classic"] .platform-tab.is-active { border-color: #d0a68c; background: #713b36; color: #fff6e7; }
-html[data-theme="classic"] .source-link, html[data-theme="classic"] .copy-source { border-color: #d8d2c9; color: #514943; }
-html[data-theme="classic"] .download-link, html[data-theme="classic"] .source-link.primary { background: #713b36; color: #fffefa; }
-html[data-theme="classic"] .theme-picker { border-color: #d8d2c9; background: #fffefa; color: #343b44; }
-html[data-theme="classic"] .theme-picker option { background: #fffefa; color: #343b44; }
-
-html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #101922; --ink: #f3f4f7; --muted: #b9c2cf; --line: #35495d; --gold: #efc55f; --cranberry: #ef5964; --panel: #172738f2; --shadow: 0 15px 34px #050b12a8; }
-html[data-theme="wrigleyville"] body { background: radial-gradient(ellipse at 12% 0%, #244b7c77 0, transparent 42%), radial-gradient(ellipse at 92% 10%, #842b3970 0, transparent 34%), linear-gradient(155deg, #102033, #101922 54%, #0d1820); }
-html[data-theme="wrigleyville"] .ivy-frame { display: block; }
-html[data-theme="wrigleyville"] .catalog-section { padding-inline: 18px; border: 1px solid #9c7058; border-radius: 18px; }
-html[data-theme="wrigleyville"] .catalog-section::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid #69483d; border-radius: inherit; background-image: linear-gradient(180deg, #14202bc7, #101a25d9), url("assets/wrigley-brick.svg"); background-size: auto, 320px 160px; }
-html[data-theme="wrigleyville"][data-holiday="true"] .fireplace-glow, html[data-theme="wrigleyville"][data-holiday="true"] .snowfall, html[data-theme="wrigleyville"][data-holiday="true"] .icicle-frame { display: block; }
-html[data-theme="wrigleyville"][data-holiday="true"] .ivy-frame { opacity: .9; filter: drop-shadow(0 0 4px #fff9e6aa); }
-html[data-theme="wrigleyville"][data-holiday="false"] .snowfall, html[data-theme="wrigleyville"][data-holiday="false"] .icicle-frame, html[data-theme="wrigleyville"][data-holiday="false"] .fireplace-glow { display: none; }
-html[data-theme="wrigleyville"] .brand-mark { background: linear-gradient(145deg, #214d96, #17366c); color: #fff; box-shadow: 0 0 18px #184b9660; }
-html[data-theme="wrigleyville"] .brand-light, html[data-theme="wrigleyville"] .header-link { color: #d5dfeb; }
-html[data-theme="wrigleyville"] .header-link:hover, html[data-theme="wrigleyville"] .footer-links a:hover { color: #efc55f; }
-html[data-theme="wrigleyville"] .theme-picker { border-color: #52657b; background: #17263a; color: #fff; }
-html[data-theme="wrigleyville"] .theme-picker option { background: #17263a; color: #fff; }
+/* The old outlined-ivy frame and faux brick grid are removed. This real-material
+   background is one image layer, softly dimmed for legible content. */
+html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #111c2a; --ink: #fff; --muted: #d9e3ec; --line: #738396; --gold: #ffd768; --red: #e34b58; --panel: #111e2deb; --shadow: 0 15px 34px #050b12a8; }
+html[data-theme="wrigleyville"] body { background-color: #101922; background-image: linear-gradient(180deg, rgb(8 16 27 / 67%), rgb(8 16 27 / 77%)), url("assets/wrigley-ballpark-texture.png"); background-position: center; background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
+html[data-theme="wrigleyville"] .site-header { border-color: #a7b6c5; }
+html[data-theme="wrigleyville"] .brand-mark { background: #173d75; color: #fff; box-shadow: 0 0 18px #184b9660; }
+html[data-theme="wrigleyville"] .brand-light, html[data-theme="wrigleyville"] .header-link { color: #f1f4f7; }
+html[data-theme="wrigleyville"] .header-link:hover, html[data-theme="wrigleyville"] .footer-links a:hover { color: #ffe079; }
+html[data-theme="wrigleyville"] .theme-picker { border-color: #d4deeb; background-color: #162940; color: #fff; }
+html[data-theme="wrigleyville"] .theme-picker option { background: #162940; color: #fff; }
+html[data-theme="wrigleyville"] .section-heading h1 { color: #fff; text-shadow: 0 2px 5px #07111acc; }
 html[data-theme="wrigleyville"] .wrigley-tribute { display: flex; }
-html[data-theme="wrigleyville"] .referral-disclosure { color: #d3dce8; }
-html[data-theme="wrigleyville"] .referral-bar { border-color: #47617c; background: linear-gradient(120deg, #1b3048ee, #1a2737ee); box-shadow: 0 5px 20px #03091255, inset 0 1px #ffffff0b; }
-html[data-theme="wrigleyville"] .referral-name { color: #ff6776; }
-html[data-theme="wrigleyville"] .referral-description { color: #d6dfeb; }
-html[data-theme="wrigleyville"] .referral-bar .copy-source { border-color: #627a97; color: #eef3f9; }
-html[data-theme="wrigleyville"] .referral-bar .copy-source:hover { border-color: #e44c5b; background: #263c5c; }
-html[data-theme="wrigleyville"] .platform-tab.is-active { border-color: #ef5964; background: #b52c41; color: #fff; }
-html[data-theme="wrigleyville"] .app-card { border-color: #425873; background: linear-gradient(145deg, #1b2d41f5, #172738ef); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-html[data-theme="wrigleyville"] .app-card:hover { border-color: #dc4654; box-shadow: 0 14px 35px #050b12b0, 0 0 18px #294f8b55; }
-html[data-theme="wrigleyville"] .app-subtitle, html[data-theme="wrigleyville"] .app-description, html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-body, html[data-theme="wrigleyville"] .older-version { color: #c5d0dd; }
-html[data-theme="wrigleyville"] .platform-badge { background: #213c63; color: #f4cf72; }
-html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-details, html[data-theme="wrigleyville"] .history-details, html[data-theme="wrigleyville"] .site-footer { border-color: #35495d; }
-html[data-theme="wrigleyville"] .release-details summary, html[data-theme="wrigleyville"] .history-details summary, html[data-theme="wrigleyville"] .release-body a, html[data-theme="wrigleyville"] .older-version a { color: #efc55f; }
-html[data-theme="wrigleyville"] .source-link, html[data-theme="wrigleyville"] .copy-source { border-color: #536983; color: #eef2f7; }
-html[data-theme="wrigleyville"] .source-link.primary, html[data-theme="wrigleyville"] .download-link { border-color: #e34e5c; background: linear-gradient(135deg, #ce3549, #a9233b); color: #fff; box-shadow: 0 4px 14px #6e182e55; }
-html[data-theme="wrigleyville"] .source-link.primary:hover, html[data-theme="wrigleyville"] .download-link:hover { background: #e04b5a; }
-html[data-theme="wrigleyville"] .catalog-status { color: #c5d0dd; }
-html[data-theme="wrigleyville"] .empty-card { border-color: #60758d; color: #d4deea; }
-html[data-theme="wrigleyville"] .footer-links a { color: #c9d4e1; }
-html[data-theme="wrigleyville"] .footer-fan-note { color: #dce3ec; }
+html[data-theme="wrigleyville"] .platform-row { border-color: #a7b6c5; }
+html[data-theme="wrigleyville"] .platform-tab { border-color: #c2d0df; background: #102337ed; color: #fff; box-shadow: 0 2px 6px #07111a88; }
+html[data-theme="wrigleyville"] .platform-tab:hover { border-color: #ffe079; background: #1b3b5a; }
+html[data-theme="wrigleyville"] .platform-tab.is-active { border-color: #ff6570; background: #bd3044; color: #fff; }
+html[data-theme="wrigleyville"] .source-link, html[data-theme="wrigleyville"] .copy-source { border-color: #c2d0df; background: #102337ed; color: #fff; }
+html[data-theme="wrigleyville"] .source-link:hover, html[data-theme="wrigleyville"] .copy-source:hover { border-color: #ffe079; background: #1d4264; }
+html[data-theme="wrigleyville"] .source-link.primary, html[data-theme="wrigleyville"] .download-link { border-color: #fb6470; background: #bd3044; color: #fff; }
+html[data-theme="wrigleyville"] .source-link.primary:hover, html[data-theme="wrigleyville"] .download-link:hover { background: #d83d50; }
+html[data-theme="wrigleyville"] .catalog-status { color: #f0f4f8; text-shadow: 0 1px 3px #07111acc; }
+html[data-theme="wrigleyville"] .catalog-status[data-kind="error"] { color: #ffd1c5; }
+html[data-theme="wrigleyville"] .app-card { border-color: #91a5b7; background: rgb(12 27 43 / 88%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; }
+html[data-theme="wrigleyville"] .app-card:hover { border-color: #ff6470; box-shadow: 0 14px 35px #050b12b0, 0 0 18px #294f8b55; }
+html[data-theme="wrigleyville"] .app-subtitle, html[data-theme="wrigleyville"] .app-description, html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-body, html[data-theme="wrigleyville"] .older-version { color: #e4eaf0; }
+html[data-theme="wrigleyville"] .app-name, html[data-theme="wrigleyville"] .release-meta strong { color: #fff; }
+html[data-theme="wrigleyville"] .platform-badge { background: #243e61; color: #ffe079; }
+html[data-theme="wrigleyville"] .release-meta, html[data-theme="wrigleyville"] .release-details, html[data-theme="wrigleyville"] .history-details { border-color: #65788d; }
+html[data-theme="wrigleyville"] .release-details summary, html[data-theme="wrigleyville"] .history-details summary, html[data-theme="wrigleyville"] .release-body a, html[data-theme="wrigleyville"] .older-version a { color: #ffe079; }
+html[data-theme="wrigleyville"] .empty-card { border-color: #c2d0df; color: #fff; }
+html[data-theme="wrigleyville"] .referral-strip { border-color: #a6b3c1; background: rgb(12 27 43 / 93%); color: #fff; }
+html[data-theme="wrigleyville"] .referral-disclosure, html[data-theme="wrigleyville"] .referral-description { color: #e4eaf0; }
+html[data-theme="wrigleyville"] .referral-bar { border-color: #71849a; background: #182c42; }
+html[data-theme="wrigleyville"] .referral-name { color: #ffe079; }
+html[data-theme="wrigleyville"] .referral-bar .copy-source { border-color: #a6b3c1; color: #fff; }
+html[data-theme="wrigleyville"] .site-footer { border-color: #a7b6c5; }
+html[data-theme="wrigleyville"] .footer-brand .brand-light, html[data-theme="wrigleyville"] .footer-fan-note, html[data-theme="wrigleyville"] .footer-links a { color: #fff; }
+html[data-theme="wrigleyville"] .affiliation-note { color: #e4eaf0; }
 html[data-theme="wrigleyville"] .fly-the-w { display: inline-block; }
 html[data-theme="wrigleyville"] .flag-cloth { background: linear-gradient(180deg, #234c97 0 52%, #ba2e42 53% 100%); }
 html[data-theme="wrigleyville"] .flag-cloth::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, #ffffff26, transparent 74%); }
 
+/* Holiday lights are a single quiet strand, not a border competing with the page. */
+.icicle-lights { display: none; }
+html[data-theme="wrigleyville"][data-holiday="true"] .icicle-lights { position: absolute; z-index: 0; top: 0; right: 0; left: 0; display: block; height: 25px; background: url("assets/wrigley-icicle.svg") repeat-x top left / 210px 39px; opacity: .72; filter: drop-shadow(0 1px 5px #ffdfa877); pointer-events: none; }
+html[data-theme="wrigleyville"][data-holiday="true"] .site-header { padding-top: 24px; }
+.snowfall { display: none; }
+html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed; z-index: 1; inset: 0; display: block; overflow: hidden; pointer-events: none; opacity: .42; }
+.snowfall::before, .snowfall::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(2px 2px at 24px 32px, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 118px 167px, #fff6e7 98%, transparent), radial-gradient(2px 2px at 211px 91px, #fff 98%, transparent), radial-gradient(1px 1px at 302px 224px, #fff 98%, transparent), radial-gradient(2px 2px at 74px 218px, #fff 98%, transparent); background-size: 360px 280px; animation: snowfall 34s linear infinite; }
+.snowfall::after { background-size: 490px 360px; opacity: .7; animation-duration: 49s; animation-delay: -19s; }
+@keyframes snowfall { to { transform: translateY(100%); } }
+
 @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
-  .site-header, .referral-strip, .site-footer, .shell { width: calc(100% - 38px); }
+  .site-header, .site-footer, .shell { width: calc(100% - 38px); }
   .site-header { min-height: 68px; }
-  .header-actions { gap: 10px; }
-  .header-actions { gap: 7px; }
+  .header-actions { gap: 8px; }
   .theme-picker-label { display: none; }
   .theme-picker { max-width: 120px; min-height: 34px; padding-inline: 8px 24px; font-size: 11px; }
   .header-link { font-size: 11px; }
-  .referral-strip { padding-top: 8px; }
-  .referral-disclosure { margin-bottom: 5px; font-size: 8px; }
-  .referral-bars { grid-template-columns: 1fr; gap: 6px; }
-  .referral-bar { min-height: 38px; padding: 7px 9px; }
-  .referral-main { grid-template-columns: 62px minmax(0, 1fr); gap: 7px; }
-  .referral-name { font-size: 10px; }
-  .referral-description { font-size: 9px; }
-  .referral-bar .copy-source { min-height: 27px; padding-inline: 7px; font-size: 8px; }
-  .catalog-section { min-height: calc(100vh - 132px); padding: 15px 0 30px; }
-  html[data-theme="wrigleyville"] .catalog-section { padding: 15px 10px 30px; }
-  .wrigley-tribute { gap: 6px; padding: 6px 7px; }
-  .scoreboard-kicker { padding-right: 6px; font-size: 8px; }
-  .wrigley-tribute strong { font-size: 9px; }
-  .section-heading { margin-bottom: 10px; }
-  .section-heading { align-items: center; }
-  .section-heading h1 { font-size: 27px; }
+  .catalog-section { min-height: calc(100vh - 128px); padding: 20px 0 30px; }
+  .section-heading { align-items: center; gap: 8px; }
+  .section-heading h1 { font-size: 28px; }
   .wrigley-tribute { max-width: 205px; flex-direction: column; align-items: flex-start; gap: 2px; padding: 5px 7px; }
   .scoreboard-kicker { padding: 0; border: 0; font-size: 7px; }
   .wrigley-tribute strong { font-size: 8px; line-height: 1.2; white-space: normal; }
   .platform-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   .platform-tabs { width: 100%; }
-  .platform-tab { padding: 8px 10px; font-size: 10px; }
+  .platform-tab { min-height: 37px; padding: 8px 11px; font-size: 10px; }
   .source-actions { justify-content: flex-start; }
-  .source-link, .copy-source { min-height: 32px; padding-inline: 9px; font-size: 9px; }
+  .source-link, .copy-source { min-height: 34px; padding-inline: 9px; font-size: 9px; }
   .catalog-status { min-height: 24px; padding-top: 8px; font-size: 10px; }
-  .app-grid { grid-template-columns: 1fr; gap: 10px; }
+  .app-grid { grid-template-columns: 1fr; gap: 10px; padding-top: 12px; }
   .app-card { padding: 15px; }
   .app-card-top { margin-bottom: 10px; }
   .app-description { min-height: 0; margin-bottom: 10px; }
+  .referral-strip { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; padding: 14px; }
+  .referral-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 12px; }
+  .referral-heading h2 { font-size: 18px; }
+  .referral-bars { grid-template-columns: 1fr; gap: 8px; }
+  .referral-bar { min-height: 68px; padding: 10px; }
+  .referral-description { font-size: 10px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 9px; padding-block: 12px 17px; }
   .footer-fan-note { font-size: 10px; }
   .footer-links { gap: 11px; }
-  .footer-links a { font-size: 9px; }
+  .footer-links a { font-size: 10px; }
+  html[data-theme="wrigleyville"] body { background-position: 28% center; }
 }
 @media (max-width: 380px) { .brand { font-size: 14px; gap: 7px; }.brand-mark { width: 30px; height: 30px; }.theme-picker { max-width: 105px; } }
 @media (prefers-reduced-motion: reduce) {

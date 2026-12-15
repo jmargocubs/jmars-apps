@@ -76,29 +76,25 @@ test("theme picker exposes only Classic and Wrigleyville", async () => {
   assert.doesNotMatch(html, />Christmas</);
 });
 
-test("Wrigleyville uses original brick, ivy, and full-perimeter seasonal lights", async () => {
+test("Wrigleyville uses an original ballpark photo and restrained holiday lights", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(html, /class="icicle-edge top"/);
-  assert.match(html, /class="icicle-edge bottom"/);
-  assert.match(html, /class="icicle-edge left"/);
-  assert.match(html, /class="icicle-edge right"/);
+  assert.match(html, /class="icicle-lights"/);
+  assert.doesNotMatch(html, /ivy-frame|icicle-edge/);
   assert.match(css, /assets\/wrigley-icicle\.svg/);
-  assert.match(css, /assets\/wrigley-ivy-horizontal\.svg/);
-  assert.match(css, /assets\/wrigley-ivy-vertical\.svg/);
-  assert.match(css, /assets\/wrigley-brick\.svg/);
-  assert.match(css, /data-holiday="true"[^\n]+\.icicle-frame \{ display: block/);
-  for (const asset of ["wrigley-icicle.svg", "wrigley-ivy-horizontal.svg", "wrigley-ivy-vertical.svg", "wrigley-brick.svg"]) {
-    const svg = await readFile(new URL(`../assets/${asset}`, import.meta.url), "utf8");
-    assert.match(svg, /<svg\b/);
-  }
+  assert.match(css, /assets\/wrigley-ballpark-texture\.png/);
+  const texture = await readFile(new URL("../assets/wrigley-ballpark-texture.png", import.meta.url));
+  assert.equal(texture.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.match(css, /html\[data-theme="wrigleyville"\]\[data-holiday="true"\] \.icicle-lights/);
 });
 
 test("legacy Christmas preference migrates to persistent Wrigleyville", () => {
   assert.equal(resolveTheme("winter", true, new Date(2026, 11, 14)), "wrigleyville");
 });
 
-test("compact referral bars keep owner-approved links and disclosure copy", () => {
+test("referral cards remain below the app catalog and use verified, careful copy", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.indexOf('id="platform-panel"') < html.indexOf('class="referral-strip"'));
   assert.deepEqual(REFERRALS.map(({ id, href }) => [id, href]), [
     ["rakuten", "https://www.rakuten.com/r/DAVIDB9459?eeid=44971"],
     ["muse", "https://muse.ai/join"],
@@ -109,7 +105,6 @@ test("compact referral bars keep owner-approved links and disclosure copy", () =
   assert.match(muse.description, /1 billion Muse tokens each/);
   assert.match(muse.description, /offer terms apply/);
   const rakuten = REFERRALS.find((item) => item.id === "rakuten");
-  assert.match(rakuten.description, /Spend \$50 in qualifying purchases within 90 days/);
-  assert.match(rakuten.description, /\$50 bonus, plus cashback/);
-  assert.match(rakuten.description, /Dec 31, 2026/);
+  assert.match(rakuten.description, /cashback shopping/i);
+  assert.doesNotMatch(rakuten.description, /\$50|bonus|Dec 31/);
 });
