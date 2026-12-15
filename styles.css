@@ -39,10 +39,7 @@ button { font: inherit; }
 .catalog-section { position: relative; min-height: calc(100vh - 146px); padding: 26px 0 38px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .section-heading h1 { margin: 0; font: 700 clamp(30px, 3vw, 38px)/1.05 Georgia, serif; letter-spacing: -.04em; }
-.wrigley-tribute { display: none; flex: 0 0 auto; align-items: center; gap: 9px; border: 1px solid #d9b85c; border-left: 5px solid #c73b4b; border-radius: 6px; padding: 7px 11px; background: linear-gradient(110deg, #173d75, #102841 72%, #812c39); color: #fff; box-shadow: 0 4px 14px #08111e88; }
-.scoreboard-kicker { padding-right: 8px; border-right: 1px solid #f1d17b; color: #ffdc72; font: 700 9px/1.3 "DM Mono", ui-monospace, monospace; letter-spacing: .1em; white-space: nowrap; }
-.wrigley-tribute strong { color: #fff; font-size: 11px; letter-spacing: .025em; white-space: nowrap; }
-.scoreboard-note { display: none; }
+
 .platform-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 13px; border-bottom: 1px solid var(--line); }
 .platform-tabs { display: flex; align-items: center; gap: 6px; }
 .platform-tab { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; border: 1px solid #8c9188; border-radius: 999px; padding: 8px 14px; background: #fffefa; color: #3b453d; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease, color .18s ease; }
@@ -112,10 +109,68 @@ button { font: inherit; }
 .toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; transform: translateY(18px); border-radius: 10px; background: #173d75; color: #fff; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
 .toast.is-visible { transform: translateY(0); opacity: 1; }
 
-/* The old outlined-ivy frame and faux brick grid are removed. This real-material
-   background is one image layer, softly dimmed for legible content. */
+.outfield, .distance { display: none; }
 html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #111c2a; --ink: #fff; --muted: #d9e3ec; --line: #738396; --gold: #ffd768; --red: #e34b58; --panel: #111e2deb; --shadow: 0 15px 34px #050b12a8; }
-html[data-theme="wrigleyville"] body { background-color: #101922; background-image: linear-gradient(180deg, rgb(8 16 27 / 67%), rgb(8 16 27 / 77%)), url("assets/wrigley-ballpark-texture.png"); background-position: center; background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
+/* Size the brick by course, not by viewport height. Only the foliage rotates. */
+html[data-theme="wrigleyville"] body {
+  --rail: clamp(24px, 6vw, 102px);
+  position: relative;
+  background: #914832 url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
+  padding: clamp(44px, 6vw, 90px) 0 clamp(60px, 8vw, 118px);
+}
+html[data-theme="wrigleyville"] :is(.site-header, .shell, .site-footer) {
+  width: min(1120px, 100% - 2 * var(--rail));
+}
+html[data-theme="wrigleyville"] .outfield {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  --vine: url("assets/boston-ivy.webp");
+}
+.outfield::before, .outfield::after, .ivy-sides::before, .ivy-sides::after {
+  content: "";
+  position: absolute;
+  background: var(--vine) repeat-x center top / auto 100%;
+  filter: drop-shadow(0 4px 3px #20150699);
+}
+.outfield::before, .outfield::after { inset: 0 0 auto; height: clamp(86px, 12vw, 168px); }
+.outfield::after { inset: auto 0 0; transform: rotate(180deg); background-position-x: 19%; }
+.ivy-sides::before, .ivy-sides::after {
+  width: 100cqh;
+  height: calc(1.72 * var(--rail));
+  transform-origin: top left;
+}
+.ivy-sides::before { left: 0; bottom: 0; top: 100%; transform: rotate(-90deg); }
+.ivy-sides::after { left: 100%; top: 0; transform: rotate(90deg); background-position-x: 38%; }
+html[data-theme="wrigleyville"] .distance {
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(83px, 9vw, 126px);
+  fill: #ffdf36;
+  fill-rule: evenodd;
+  filter: drop-shadow(1px 2px 1px #351908);
+}
+html[data-theme="wrigleyville"] .site-header { border: none; }
+html[data-theme="wrigleyville"] :is(.site-header .brand, .header-link, .theme-picker-label, .section-heading h1) {
+  color: white;
+  text-shadow: 0 1px 3px #240e05, 0 0 7px #260e08;
+}
+html[data-theme="wrigleyville"] .site-footer { background: #0e302b; padding: 16px; border-radius: 12px; }
+html[data-theme="wrigleyville"] .catalog-section { min-height: auto; padding-top: 12px; }
+html[data-theme="wrigleyville"] .app-grid { gap: clamp(18px, 2vw, 32px); }
+html[data-theme="wrigleyville"] :is(.referral-description,.referral-disclosure) { font-size: 13px; }
+@media (max-width: 760px) {
+  html[data-theme="wrigleyville"] .site-header { min-height: 108px; padding-top: 50px; }
+  html[data-theme="wrigleyville"] .distance { top: 5px; }
+  html[data-theme="wrigleyville"] .header-link { display: none; }
+  html[data-theme="wrigleyville"] .platform-badge { display: none; }
+  html[data-theme="wrigleyville"] .referral-bars { grid-template-columns: 1fr; }
+}
 html[data-theme="wrigleyville"] .site-header { border-color: #a7b6c5; }
 html[data-theme="wrigleyville"] .brand-mark { background: #173d75; color: #fff; box-shadow: 0 0 18px #184b9660; }
 html[data-theme="wrigleyville"] .brand-light, html[data-theme="wrigleyville"] .header-link { color: #f1f4f7; }
@@ -123,7 +178,7 @@ html[data-theme="wrigleyville"] .header-link:hover, html[data-theme="wrigleyvill
 html[data-theme="wrigleyville"] .theme-picker { border-color: #d4deeb; background-color: #162940; color: #fff; }
 html[data-theme="wrigleyville"] .theme-picker option { background: #162940; color: #fff; }
 html[data-theme="wrigleyville"] .section-heading h1 { color: #fff; text-shadow: 0 2px 5px #07111acc; }
-html[data-theme="wrigleyville"] .wrigley-tribute { display: flex; }
+
 html[data-theme="wrigleyville"] .platform-row { border-color: #a7b6c5; }
 html[data-theme="wrigleyville"] .platform-tab { border-color: #c2d0df; background: #102337ed; color: #fff; box-shadow: 0 2px 6px #07111a88; }
 html[data-theme="wrigleyville"] .platform-tab:hover { border-color: #ffe079; background: #1b3b5a; }
@@ -154,10 +209,6 @@ html[data-theme="wrigleyville"] .fly-the-w { display: inline-block; }
 html[data-theme="wrigleyville"] .flag-cloth { background: linear-gradient(180deg, #234c97 0 52%, #ba2e42 53% 100%); }
 html[data-theme="wrigleyville"] .flag-cloth::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, #ffffff26, transparent 74%); }
 
-/* Holiday lights are a single quiet strand, not a border competing with the page. */
-.icicle-lights { display: none; }
-html[data-theme="wrigleyville"][data-holiday="true"] .icicle-lights { position: absolute; z-index: 0; top: 0; right: 0; left: 0; display: block; height: 25px; background: url("assets/wrigley-icicle.svg") repeat-x top left / 210px 39px; opacity: .72; filter: drop-shadow(0 1px 5px #ffdfa877); pointer-events: none; }
-html[data-theme="wrigleyville"][data-holiday="true"] .site-header { padding-top: 24px; }
 .snowfall { display: none; }
 html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed; z-index: 1; inset: 0; display: block; overflow: hidden; pointer-events: none; opacity: .42; }
 .snowfall::before, .snowfall::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(2px 2px at 24px 32px, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 118px 167px, #fff6e7 98%, transparent), radial-gradient(2px 2px at 211px 91px, #fff 98%, transparent), radial-gradient(1px 1px at 302px 224px, #fff 98%, transparent), radial-gradient(2px 2px at 74px 218px, #fff 98%, transparent); background-size: 360px 280px; animation: snowfall 34s linear infinite; }
@@ -175,9 +226,7 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed
   .catalog-section { min-height: calc(100vh - 128px); padding: 20px 0 30px; }
   .section-heading { align-items: center; gap: 8px; }
   .section-heading h1 { font-size: 28px; }
-  .wrigley-tribute { max-width: 205px; flex-direction: column; align-items: flex-start; gap: 2px; padding: 5px 7px; }
-  .scoreboard-kicker { padding: 0; border: 0; font-size: 7px; }
-  .wrigley-tribute strong { font-size: 8px; line-height: 1.2; white-space: normal; }
+
   .platform-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   .platform-tabs { width: 100%; }
   .platform-tab { min-height: 37px; padding: 8px 11px; font-size: 10px; }
@@ -198,7 +247,7 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed
   .footer-fan-note { font-size: 10px; }
   .footer-links { gap: 11px; }
   .footer-links a { font-size: 10px; }
-  html[data-theme="wrigleyville"] body { background-position: 28% center; }
+
 }
 @media (max-width: 380px) { .brand { font-size: 14px; gap: 7px; }.brand-mark { width: 30px; height: 30px; }.theme-picker { max-width: 105px; } }
 @media (prefers-reduced-motion: reduce) {

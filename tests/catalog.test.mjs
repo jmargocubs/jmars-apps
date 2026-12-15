@@ -76,16 +76,16 @@ test("theme picker exposes only Classic and Wrigleyville", async () => {
   assert.doesNotMatch(html, />Christmas</);
 });
 
-test("Wrigleyville uses an original ballpark photo and restrained holiday lights", async () => {
+test("the outfield has separate masonry and ivy layers and a centered distance marker", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(html, /class="icicle-lights"/);
-  assert.doesNotMatch(html, /ivy-frame|icicle-edge/);
-  assert.match(css, /assets\/wrigley-icicle\.svg/);
-  assert.match(css, /assets\/wrigley-ballpark-texture\.png/);
-  const texture = await readFile(new URL("../assets/wrigley-ballpark-texture.png", import.meta.url));
-  assert.equal(texture.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-  assert.match(css, /html\[data-theme="wrigleyville"\]\[data-holiday="true"\] \.icicle-lights/);
+  assert.match(html, /aria-label="400 feet"/);
+  assert.doesNotMatch(html + css, /icicle|wrigley-tribute|WORLD SERIES|wrigley-ballpark-texture/);
+  for (const asset of ["outfield-brick.webp", "boston-ivy.webp"]) {
+    assert.ok(css.includes(asset));
+    const file = await readFile(new URL("../assets/" + asset, import.meta.url));
+    assert.equal(file.toString("ascii", 8, 12), "WEBP");
+  }
 });
 
 test("legacy Christmas preference migrates to persistent Wrigleyville", () => {
@@ -105,6 +105,6 @@ test("referral cards remain below the app catalog and use verified, careful copy
   assert.match(muse.description, /1 billion Muse tokens each/);
   assert.match(muse.description, /offer terms apply/);
   const rakuten = REFERRALS.find((item) => item.id === "rakuten");
-  assert.match(rakuten.description, /cashback shopping/i);
-  assert.doesNotMatch(rakuten.description, /\$50|bonus|Dec 31/);
+  assert.ok(rakuten.description.includes("$50 bonus"));
+  assert.match(rakuten.description, /qualifying purchases within 90 days/);
 });

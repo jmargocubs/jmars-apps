@@ -1,6 +1,6 @@
 import { IOS_SOURCE_URL, TVOS_SOURCE_URL, KYRO_X_CURRENT_ICON_URL, latestVersion, releaseLinks, splitCatalogs } from "./catalog.js?v=apps-direct-5";
 import { isHolidaySeason, resolveTheme } from "./theme.js?v=apps-direct-8";
-import { REFERRALS } from "./referrals.js?v=apps-direct-5";
+import { REFERRALS } from "./referrals.js?v=outfield-13";
 
 const els = {
   grid: document.querySelector("#platform-panel"),
