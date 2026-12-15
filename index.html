@@ -6,8 +6,8 @@
     <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Jmars Apps</title>
-    <link rel="stylesheet" href="styles.css?v=scroll-wall-16">
-    <script type="module" src="app.js?v=full-bleed-15"></script>
+    <link rel="stylesheet" href="styles.css?v=signers-17">
+    <script type="module" src="app.js?v=signers-17"></script>
   </head>
   <body>
     <div class="outfield" aria-hidden="true">
@@ -51,6 +51,18 @@
           </details>
         </div>
 
+        <div class="signers" role="group" aria-label="Add the selected source">
+          <a id="feather" class="source-link" hidden>Add to Feather ↗</a>
+          <button id="nullsign" class="source-link" type="button" aria-haspopup="dialog">Add to NullSign</button>
+        </div>
+        <dialog id="nullsign-help" class="app-info" aria-labelledby="nullsign-title">
+          <form method="dialog"><button class="copy-source">Close</button></form>
+          <h2 id="nullsign-title" class="app-name">Add to NullSign</h2>
+          <p id="copy-result" role="status"></p>
+          <p>Open NullSign, choose the option to add a source, then paste this URL and confirm.</p>
+          <code id="nullsign-url"></code>
+          <button id="retry-copy" type="button" class="source-link">Copy URL</button>
+        </dialog>
         <div id="catalog-status" class="catalog-status" role="status" hidden></div>
         <div id="platform-panel" class="app-grid" role="tabpanel" aria-labelledby="tab-ios"></div>
       </section>

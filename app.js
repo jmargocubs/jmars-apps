@@ -94,11 +94,11 @@ async function copyText(value) {
   input.setAttribute("readonly", "");
   input.style.position = "fixed";
   input.style.opacity = "0";
-  document.body.append(input);
+  (document.querySelector("dialog[open]") || document.body).append(input);
   input.select();
-  const copied = document.execCommand("copy");
-  input.remove();
-  return copied;
+  try { return document.execCommand("copy"); }
+  catch { return false; }
+  finally { input.remove(); }
 }
 
 function copyButton(label, value, successMessage = "Source URL copied", failureMessage = "Select and copy the source URL below") {
@@ -108,15 +108,31 @@ function copyButton(label, value, successMessage = "Source URL copied", failureM
   return button;
 }
 
+const nullsignHelp = document.querySelector("#nullsign-help");
+const sourceURL = document.querySelector("#nullsign-url");
+async function copyForNullSign() {
+  const result = document.querySelector("#copy-result");
+  result.textContent = "Copying source…";
+  result.textContent = await copyText(sourceURL.textContent)
+    ? "Source URL copied."
+    : "Press and hold the URL below to copy it.";
+}
+document.querySelector("#nullsign").addEventListener("click", () => {
+  nullsignHelp.showModal();
+  copyForNullSign();
+});
+document.querySelector("#retry-copy").addEventListener("click", copyForNullSign);
+
 function renderSourceActions(platform) {
   const feed = platform === "ios" ? IOS_SOURCE_URL : TVOS_SOURCE_URL;
   const label = platform === "ios" ? "iOS source" : "Apple TV source";
   const actions = document.createDocumentFragment();
   actions.append(copyButton(`Copy ${label}`, feed));
   actions.append(anchor("Open feed ↗", feed, "source-link"));
-  if (platform === "ios") {
-    actions.append(anchor("Add to Feather ↗", `feather://source/${feed}`, "source-link primary", false));
-  }
+  const feather = document.querySelector("#feather");
+  feather.hidden = platform !== "ios";
+  feather.href = `feather://source/${feed}`;
+  sourceURL.textContent = feed;
   els.sources.replaceChildren(actions);
 }
 
@@ -332,4 +348,5 @@ async function loadCatalogs() {
 
 els.tabs.forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.platform)));
 renderReferralBars();
+renderSourceActions(selectedPlatform);
 loadCatalogs();

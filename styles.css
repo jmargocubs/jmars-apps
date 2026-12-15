@@ -284,6 +284,14 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall {
   width: 190px; padding: 10px; background: var(--paper); border-radius: 14px; box-shadow: var(--shadow);
 }
 .sources :is(button,a) { font-size: 14px; min-height: 44px; }
+.signers { display: flex; gap: 10px; margin-top: 9px; }
+.signers [hidden] { display: none; }
+.signers .source-link, #retry-copy { min-height: 40px; font-size: 13px; }
+.signers .source-link { flex: 1; max-width: 200px; padding-inline: 4px; }
+#nullsign-help { line-height: 1.45; }
+#copy-result { clear: both; font-weight: 650; }
+#nullsign-url { display: block; margin: 12px 0; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+@media (max-width: 360px) { .signers .source-link { font-size: 12px; } }
 .app-grid { padding-top: 12px; gap: 16px; }
 .app-grid:has(> :only-child) { grid-template-columns: minmax(0, 280px); }
 .app-card { padding: 16px 12px 4px; text-align: center; }
