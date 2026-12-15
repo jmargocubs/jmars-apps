@@ -10,7 +10,10 @@ test("the outfield covers the viewport without painting solid browser bars", asy
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(html, /name="viewport"[^>]*viewport-fit=cover/);
   assert.doesNotMatch(html, /name="theme-color"/);
-  assert.match(css, /body::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*background: var\(--wall\)/);
+  assert.match(css, /html\[data-theme="wrigleyville"\]\s*\{[^}]*background: url\("assets\/outfield-brick\.webp"\) repeat/);
+  assert.doesNotMatch(css, /body::before|background-attachment:\s*fixed/);
+  assert.match(css, /\.snowfall\s*\{[^}]*position: absolute;[^}]*container-type: size/);
+  assert.match(css, /100cqh \+ 60px/);
   for (const edge of ["top", "bottom", "left", "right"]) assert.ok(css.includes("env(safe-area-inset-" + edge));
 });
 

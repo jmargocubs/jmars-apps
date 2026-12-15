@@ -107,22 +107,14 @@ button { font: inherit; }
 @keyframes fly-the-w { to { transform: skewY(8deg) scaleX(.86); filter: brightness(1.18); } }
 .footer-links { display: flex; flex-wrap: wrap; gap: 13px; }
 .footer-links a { color: #555e57; text-decoration: none; font-size: 10px; }
-.toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; transform: translateY(18px); border-radius: 10px; background: #173d75; color: #fff; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
-.toast.is-visible { transform: translateY(0); opacity: 1; }
+.toast { position: absolute; z-index: 5; right: 20px; bottom: 20px; padding: 10px 14px; border-radius: 10px; background: #173d75; color: #fff; opacity: 0; pointer-events: none; font-size: 11px; }
+.toast.is-visible { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); opacity: 1; }
 
 .outfield, .distance { display: none; }
 html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #111c2a; --ink: #fff; --muted: #d9e3ec; --line: #738396; --gold: #ffd768; --red: #e34b58; --panel: #111e2deb; --shadow: 0 15px 34px #050b12a8; }
 /* Paint the entire canvas, including overscroll, not just the safe content box. */
 html[data-theme="wrigleyville"] {
-  --wall: url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
-  background: var(--wall);
-}
-html[data-theme="wrigleyville"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: var(--wall);
-  pointer-events: none;
+  background: url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
 }
 html[data-theme="wrigleyville"] body {
   --rail: max(clamp(24px, 6vw, 102px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
@@ -222,7 +214,8 @@ html[data-theme="wrigleyville"] .flag-cloth::after { content: ""; position: abso
 
 .snowfall { display: none; }
 html[data-theme="wrigleyville"][data-holiday="true"] .snowfall {
-  display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  display: block; position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  container-type: size;
 }
 .snowfall span {
   position: absolute; top: -32px; width: 1em; height: 1em;
@@ -233,8 +226,8 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall {
 .snowfall span:nth-child(-n+16) { --drift: 4px; }
 @keyframes snowfall {
   0% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(var(--drift, 24px), 54vh) rotate(100deg); }
-  100% { transform: translate(0, calc(100vh + 60px)) rotate(210deg); }
+  50% { transform: translate(var(--drift, 24px), calc(50cqh + 30px)) rotate(100deg); }
+  100% { transform: translate(0, calc(100cqh + 60px)) rotate(210deg); }
 }
 
 @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
