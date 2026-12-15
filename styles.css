@@ -13,6 +13,9 @@
 html { scroll-behavior: smooth; }
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   margin: 0;
   overflow-x: hidden;
   background: var(--paper);
@@ -109,12 +112,24 @@ button { font: inherit; }
 
 .outfield, .distance { display: none; }
 html[data-theme="wrigleyville"] { color-scheme: dark; --paper: #111c2a; --ink: #fff; --muted: #d9e3ec; --line: #738396; --gold: #ffd768; --red: #e34b58; --panel: #111e2deb; --shadow: 0 15px 34px #050b12a8; }
-/* Size the brick by course, not by viewport height. Only the foliage rotates. */
+/* Paint the entire canvas, including overscroll, not just the safe content box. */
+html[data-theme="wrigleyville"] {
+  --wall: url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
+  background: var(--wall);
+}
+html[data-theme="wrigleyville"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--wall);
+  pointer-events: none;
+}
 html[data-theme="wrigleyville"] body {
-  --rail: clamp(24px, 6vw, 102px);
+  --rail: max(clamp(24px, 6vw, 102px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   position: relative;
-  background: #914832 url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
-  padding: clamp(33px, 5vw, 78px) 0 clamp(60px, 8vw, 118px);
+  background: transparent;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(33px, 5vw, 78px)) 0
+           calc(env(safe-area-inset-bottom, 0px) + clamp(60px, 8vw, 118px));
 }
 html[data-theme="wrigleyville"] :is(.site-header, .shell, .site-footer) {
   width: min(1120px, 100% - 2 * var(--rail));
@@ -122,7 +137,7 @@ html[data-theme="wrigleyville"] :is(.site-header, .shell, .site-footer) {
 html[data-theme="wrigleyville"] .outfield {
   display: block;
   position: absolute;
-  inset: 0;
+  inset: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
   overflow: hidden;
   pointer-events: none;
   container-type: size;

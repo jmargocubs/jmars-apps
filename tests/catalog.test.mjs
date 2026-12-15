@@ -5,6 +5,15 @@ import { latestVersion, releaseLinks, splitCatalogs, IOS_SOURCE_URL, TVOS_SOURCE
 import { defaultTheme, isHolidaySeason, resolveTheme, SEASONAL_THEME_ENABLED, THEME_OPTIONS } from "../theme.js";
 import { REFERRALS } from "../referrals.js";
 
+test("the outfield covers the viewport without painting solid browser bars", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /name="viewport"[^>]*viewport-fit=cover/);
+  assert.doesNotMatch(html, /name="theme-color"/);
+  assert.match(css, /body::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*background: var\(--wall\)/);
+  for (const edge of ["top", "bottom", "left", "right"]) assert.ok(css.includes("env(safe-area-inset-" + edge));
+});
+
 test("catalog only shows current active iOS and tvOS apps", () => {
   const result = splitCatalogs(
     { apps: [

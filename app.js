@@ -11,15 +11,12 @@ const els = {
   toast: document.querySelector("#toast"),
   tabs: [...document.querySelectorAll(".platform-tab")],
   themePicker: document.querySelector("#theme-picker"),
-  themeColor: document.querySelector('meta[name="theme-color"]'),
   referralBars: document.querySelector("#referral-bars"),
 };
 
 function applyTheme(preference) {
   const theme = resolveTheme(preference);
   document.documentElement.dataset.theme = theme;
-  const colors = { classic: "#f4f2ed", wrigleyville: "#101922" };
-  els.themeColor?.setAttribute("content", colors[theme]);
   document.documentElement.dataset.holiday = String(theme === "wrigleyville" && isHolidaySeason());
   if (els.themePicker) els.themePicker.value = theme;
 }
