@@ -37,8 +37,6 @@ button { font: inherit; }
 .header-link:hover, .footer-links a:hover { color: var(--gold); }
 
 .catalog-section { position: relative; min-height: calc(100vh - 146px); padding: 26px 0 38px; }
-.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.section-heading h1 { margin: 0; font: 700 clamp(30px, 3vw, 38px)/1.05 Georgia, serif; letter-spacing: -.04em; }
 
 .platform-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 13px; border-bottom: 1px solid var(--line); }
 .platform-tabs { display: flex; align-items: center; gap: 6px; }
@@ -54,7 +52,7 @@ button { font: inherit; }
 .catalog-status { min-height: 27px; padding: 10px 2px 4px; color: var(--muted); font-size: 11px; }
 .catalog-status[hidden] { display: none; }
 .catalog-status[data-kind="error"] { color: #a65043; }
-.app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 15px; }
+.app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-top: 15px; }
 .app-card { display: flex; min-width: 0; flex-direction: column; padding: 18px; border: 1px solid #d5d8d1; border-radius: 13px; background: var(--panel); box-shadow: 0 4px 15px rgb(23 36 27 / 7%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .app-card:hover { transform: translateY(-2px); border-color: #b98a65; box-shadow: var(--shadow); }
 .app-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
@@ -116,7 +114,7 @@ html[data-theme="wrigleyville"] body {
   --rail: clamp(24px, 6vw, 102px);
   position: relative;
   background: #914832 url("assets/outfield-brick.webp") repeat center top / clamp(530px, 69vw, 960px) auto;
-  padding: clamp(44px, 6vw, 90px) 0 clamp(60px, 8vw, 118px);
+  padding: clamp(33px, 5vw, 78px) 0 clamp(60px, 8vw, 118px);
 }
 html[data-theme="wrigleyville"] :is(.site-header, .shell, .site-footer) {
   width: min(1120px, 100% - 2 * var(--rail));
@@ -156,17 +154,16 @@ html[data-theme="wrigleyville"] .distance {
   filter: drop-shadow(1px 2px 1px #351908);
 }
 html[data-theme="wrigleyville"] .site-header { border: none; }
-html[data-theme="wrigleyville"] :is(.site-header .brand, .header-link, .theme-picker-label, .section-heading h1) {
+html[data-theme="wrigleyville"] :is(.site-header .brand, .header-link, .theme-picker-label) {
   color: white;
   text-shadow: 0 1px 3px #240e05, 0 0 7px #260e08;
 }
 html[data-theme="wrigleyville"] .site-footer { background: #0e302b; padding: 16px; border-radius: 12px; }
 html[data-theme="wrigleyville"] .catalog-section { min-height: auto; padding-top: 12px; }
-html[data-theme="wrigleyville"] .app-grid { gap: clamp(18px, 2vw, 32px); }
+
 html[data-theme="wrigleyville"] :is(.referral-description,.referral-disclosure) { font-size: 13px; }
 @media (max-width: 760px) {
-  html[data-theme="wrigleyville"] .site-header { min-height: 108px; padding-top: 50px; }
-  html[data-theme="wrigleyville"] .distance { top: 5px; }
+
   html[data-theme="wrigleyville"] .header-link { display: none; }
   html[data-theme="wrigleyville"] .platform-badge { display: none; }
   html[data-theme="wrigleyville"] .referral-bars { grid-template-columns: 1fr; }
@@ -177,7 +174,6 @@ html[data-theme="wrigleyville"] .brand-light, html[data-theme="wrigleyville"] .h
 html[data-theme="wrigleyville"] .header-link:hover, html[data-theme="wrigleyville"] .footer-links a:hover { color: #ffe079; }
 html[data-theme="wrigleyville"] .theme-picker { border-color: #d4deeb; background-color: #162940; color: #fff; }
 html[data-theme="wrigleyville"] .theme-picker option { background: #162940; color: #fff; }
-html[data-theme="wrigleyville"] .section-heading h1 { color: #fff; text-shadow: 0 2px 5px #07111acc; }
 
 html[data-theme="wrigleyville"] .platform-row { border-color: #a7b6c5; }
 html[data-theme="wrigleyville"] .platform-tab { border-color: #c2d0df; background: #102337ed; color: #fff; box-shadow: 0 2px 6px #07111a88; }
@@ -210,10 +206,21 @@ html[data-theme="wrigleyville"] .flag-cloth { background: linear-gradient(180deg
 html[data-theme="wrigleyville"] .flag-cloth::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, #ffffff26, transparent 74%); }
 
 .snowfall { display: none; }
-html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed; z-index: 1; inset: 0; display: block; overflow: hidden; pointer-events: none; opacity: .42; }
-.snowfall::before, .snowfall::after { content: ""; position: absolute; inset: -100% 0 0; background-image: radial-gradient(2px 2px at 24px 32px, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 118px 167px, #fff6e7 98%, transparent), radial-gradient(2px 2px at 211px 91px, #fff 98%, transparent), radial-gradient(1px 1px at 302px 224px, #fff 98%, transparent), radial-gradient(2px 2px at 74px 218px, #fff 98%, transparent); background-size: 360px 280px; animation: snowfall 34s linear infinite; }
-.snowfall::after { background-size: 490px 360px; opacity: .7; animation-duration: 49s; animation-delay: -19s; }
-@keyframes snowfall { to { transform: translateY(100%); } }
+html[data-theme="wrigleyville"][data-holiday="true"] .snowfall {
+  display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+}
+.snowfall span {
+  position: absolute; top: -32px; width: 1em; height: 1em;
+  background: url("assets/crystal.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 2px #acf); animation: snowfall linear infinite;
+}
+.snowfall span:nth-child(3n) { opacity: .65; --drift: -20px; }
+.snowfall span:nth-child(-n+16) { --drift: 4px; }
+@keyframes snowfall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(var(--drift, 24px), 54vh) rotate(100deg); }
+  100% { transform: translate(0, calc(100vh + 60px)) rotate(210deg); }
+}
 
 @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
@@ -224,8 +231,7 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed
   .theme-picker { max-width: 120px; min-height: 34px; padding-inline: 8px 24px; font-size: 11px; }
   .header-link { font-size: 11px; }
   .catalog-section { min-height: calc(100vh - 128px); padding: 20px 0 30px; }
-  .section-heading { align-items: center; gap: 8px; }
-  .section-heading h1 { font-size: 28px; }
+    .section-heading h1 { font-size: 28px; }
 
   .platform-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   .platform-tabs { width: 100%; }
@@ -233,7 +239,7 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed
   .source-actions { justify-content: flex-start; }
   .source-link, .copy-source { min-height: 34px; padding-inline: 9px; font-size: 9px; }
   .catalog-status { min-height: 24px; padding-top: 8px; font-size: 10px; }
-  .app-grid { grid-template-columns: 1fr; gap: 10px; padding-top: 12px; }
+  .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 12px; }
   .app-card { padding: 15px; }
   .app-card-top { margin-bottom: 10px; }
   .app-description { min-height: 0; margin-bottom: 10px; }
@@ -250,6 +256,74 @@ html[data-theme="wrigleyville"][data-holiday="true"] .snowfall { position: fixed
 
 }
 @media (max-width: 380px) { .brand { font-size: 14px; gap: 7px; }.brand-mark { width: 30px; height: 30px; }.theme-picker { max-width: 105px; } }
+/* Compact catalog: the longer text stays at reading size in a native dialog. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.catalog-section, html[data-theme="wrigleyville"] .catalog-section { min-height: auto; padding: 4px 0 20px; }
+.platform-row { flex-direction: row; align-items: center; gap: 4px; padding: 0; border: 0; }
+.platform-tabs { width: auto; gap: 4px; }
+.platform-tab, .sources summary { font-size: 13px; min-height: 40px; }
+.sources { position: relative; z-index: 3; }
+.sources summary {
+  display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  padding: 0 12px; color: var(--ink); background: var(--panel); border-radius: 12px;
+  border: 1px solid var(--line); font-weight: 650;
+}
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary::after { content: "▾"; }
+.sources[open] summary::after { content: "▴"; }
+.sources .source-actions {
+  position: absolute; right: 0; top: calc(100% + 6px); display: grid; justify-content: stretch;
+  width: 190px; padding: 10px; background: var(--paper); border-radius: 14px; box-shadow: var(--shadow);
+}
+.sources :is(button,a) { font-size: 14px; min-height: 44px; }
+.app-grid { padding-top: 12px; gap: 16px; }
+.app-grid:has(> :only-child) { grid-template-columns: minmax(0, 280px); }
+.app-card { padding: 16px 12px 4px; text-align: center; }
+.app-card-top { justify-content: center; margin: 0; }
+.app-identity { flex-direction: column; gap: 9px; }
+.app-icon, .app-icon-fallback { width: 58px; height: 58px; flex-basis: 58px; }
+.app-name { overflow-wrap: anywhere; font-size: 17px; }
+.build-line { margin: 5px 0 12px; font-size: 13px; color: var(--muted); }
+.card-actions { margin: auto 0 0; }
+.download-link { font-size: 14px; padding: 0 4px; min-height: 42px; }
+.more-info { font: inherit; font-size: 14px; min-height: 40px; color: var(--gold); background: transparent; border: none; cursor: pointer; }
+html[data-theme="classic"] .more-info { color: var(--red); }
+.app-info {
+  width: min(92vw, 520px); max-height: 80dvh; padding: 20px; text-align: left;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 18px;
+}
+.app-info::backdrop { background: #040c18ba; }
+.app-info .copy-source { float: right; margin: 0 0 8px 8px; font-size: 14px; }
+.app-info .app-description { clear: both; margin-top: 14px; min-height: 0; }
+.app-info :is(.app-description, .app-subtitle, .release-body, summary) { font-size: 15px; }
+.app-info :is(.release-meta, .older-version) { font-size: 13px; }
+.app-info summary { padding-block: 14px; }
+.app-info .older-links a { padding-block: 8px; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 760px) {
+  .site-header { min-height: 57px; }
+  html[data-theme="wrigleyville"] .distance { width: 62px; }
+  html[data-theme="wrigleyville"] .brand { font-size: 15px; gap: 5px; }
+  html[data-theme="wrigleyville"] .brand-mark { display: none; }
+  .platform-tab, .sources summary { padding-inline: 9px; gap: 5px; font-size: 12px; }
+  .app-grid { gap: 10px; }
+  .app-card { padding: 12px 8px 2px; }
+  .app-name { font-size: 16px; }
+  .build-line { font-size: 12px; margin-bottom: 10px; }
+  .download-link { font-size: 13px; }
+  .app-grid:has(> :only-child) { justify-content: center; }
+}
+@media (max-width: 365px) {
+  .platform-tab span { display: none; }
+  .platform-tab, .sources summary { padding-inline: 7px; }
+  html[data-theme="wrigleyville"] .distance { width: 48px; }
+  .theme-picker { max-width: 94px; }
+}
+@media (max-width: 339px) {
+  .app-grid { grid-template-columns: 1fr; }
+  .platform-row { flex-wrap: wrap; }
+  html[data-theme="wrigleyville"] .brand-light { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .snowfall { display: none !important; }

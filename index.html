@@ -7,8 +7,8 @@
     <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Jmars Apps</title>
-    <link rel="stylesheet" href="styles.css?v=outfield-13">
-    <script type="module" src="app.js?v=outfield-13"></script>
+    <link rel="stylesheet" href="styles.css?v=compact-14">
+    <script type="module" src="app.js?v=compact-14"></script>
   </head>
   <body>
     <div class="outfield" aria-hidden="true">
@@ -39,16 +39,17 @@
 
     <main id="apps" class="shell">
       <section class="catalog-section" aria-labelledby="catalog-title">
-        <div class="section-heading">
-          <h1 id="catalog-title">Apps</h1>
-        </div>
+        <h1 id="catalog-title" class="sr-only">Apps</h1>
 
         <div class="platform-row">
           <div class="platform-tabs" role="tablist" aria-label="Choose platform">
             <button class="platform-tab is-active" id="tab-ios" role="tab" aria-selected="true" aria-controls="platform-panel" data-platform="ios">iPhone &amp; iPad <span id="ios-count"></span></button>
             <button class="platform-tab" id="tab-tvos" role="tab" aria-selected="false" aria-controls="platform-panel" data-platform="tvos">Apple TV <span id="tvos-count"></span></button>
           </div>
-          <div id="source-actions" class="source-actions" aria-live="polite"></div>
+          <details class="sources">
+            <summary>Source</summary>
+            <div id="source-actions" class="source-actions" aria-live="polite"></div>
+          </details>
         </div>
 
         <div id="catalog-status" class="catalog-status" role="status" hidden></div>

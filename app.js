@@ -36,6 +36,18 @@ els.themePicker?.addEventListener("change", () => {
   try { localStorage.setItem("jmars-theme", preference); } catch { /* storage is optional */ }
 });
 
+const snow = document.querySelector(".snowfall");
+for (let i = 0; i < 48; i++) {
+  const flake = node("span");
+  // Keep a few flakes in the visible ivy margins, outside the cards.
+  if (i < 16) flake.style[i % 2 ? "left" : "right"] = "0.6%";
+  else flake.style.left = ((i * 37) % 100) + "%";
+  flake.style.fontSize = (12 + (i * 7) % 13) + "px";
+  flake.style.animationDuration = (11 + i % 9) + "s";
+  flake.style.animationDelay = -(i * 3.73) + "s";
+  snow.append(flake);
+}
+
 const platformCatalogs = { ios: [], tvos: [] };
 let selectedPlatform = "ios";
 let toastTimer;
@@ -211,29 +223,42 @@ function createCard(app, platform) {
   } else {
     identity.append(node("span", "app-icon-fallback", (app.name || "J").trim().slice(0, 1)));
   }
-  const titleGroup = node("div", "");
-  titleGroup.append(node("h3", "app-name", app.name || app.bundleIdentifier));
-  if (app.subtitle) titleGroup.append(node("p", "app-subtitle", app.subtitle));
-  identity.append(titleGroup);
-  top.append(identity, node("span", "platform-badge", platform === "ios" ? "iOS / iPadOS" : "tvOS"));
+  const name = app.name || app.bundleIdentifier;
+  const shortName = name.replace(/\s*[—–-]\s*Build\s+\d+$/i, "");
+  identity.append(node("h2", "app-name", shortName));
+  top.append(identity);
   card.append(top);
+  const size = formatSize(version?.size);
+  const build = version?.buildVersion ? "Build " + version.buildVersion : version?.version;
+  card.append(node("p", "build-line", [build, size].filter(Boolean).join(" · ")));
 
-  const description = app.localizedDescription || app.subtitle || "Published beta build.";
-  card.append(node("p", "app-description", description));
-
+  const info = node("dialog", "app-info");
+  info.setAttribute("aria-label", name);
+  const close = node("button", "copy-source", "Close");
+  close.addEventListener("click", () => info.close());
+  info.append(close, node("h2", "app-name", name));
+  if (app.subtitle) info.append(node("p", "app-subtitle", app.subtitle));
+  info.append(node("p", "app-description", app.localizedDescription || "Published beta build."));
   const metadata = node("div", "release-meta");
   const versionText = [version?.version ? `v${version.version}` : null, version?.buildVersion ? `Build ${version.buildVersion}` : null].filter(Boolean).join(" · ");
   metadata.append(node("span", "", versionText || "Latest build"));
   if (version?.date) metadata.append(node("span", "", version.date));
   if (version?.minOSVersion) metadata.append(node("span", "", `${platform === "ios" ? "iOS" : "tvOS"} ${version.minOSVersion}+`));
-  const size = formatSize(version?.size);
   if (size) metadata.append(node("span", "", size));
-  card.append(metadata);
+  info.append(metadata);
 
   const actions = node("div", "card-actions");
   const downloadUrl = safeHttps(version?.downloadURL);
-  if (downloadUrl) actions.append(anchor(platform === "ios" ? "Download iPhone / iPad IPA ↓" : "Download Apple TV IPA ↓", downloadUrl, "download-link"));
-  card.append(actions);
+  if (downloadUrl) {
+    const download = anchor("Download IPA ↓", downloadUrl, "download-link");
+    download.setAttribute("aria-label", "Download " + name + " IPA");
+    actions.append(download);
+  }
+  const more = node("button", "more-info", "Details & notes");
+  more.setAttribute("aria-label", shortName + " details and release notes");
+  more.setAttribute("aria-haspopup", "dialog");
+  more.addEventListener("click", () => info.showModal());
+  card.append(actions, more, info);
 
   if (version) {
     const notes = node("details", "release-details");
@@ -245,20 +270,28 @@ function createCard(app, platform) {
         renderReleaseNotes(notes, version);
       }
     });
-    card.append(notes);
+    info.append(notes);
   }
 
   if (Array.isArray(app.versions) && app.versions.length > 1) {
     const history = node("details", "history-details");
     history.append(node("summary", "", `Earlier builds (${app.versions.length - 1})`));
     renderHistory(history, app.versions);
-    card.append(history);
+    info.append(history);
   }
   return card;
 }
 
+document.addEventListener("click", event => {
+  if (!event.target.closest(".sources")) document.querySelector(".sources").open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") document.querySelector(".sources").open = false;
+});
+
 function render(platform) {
   selectedPlatform = platform;
+  document.querySelector(".sources").open = false;
   const cards = platformCatalogs[platform] || [];
   els.tabs.forEach((tab) => {
     const active = tab.dataset.platform === platform;
@@ -294,7 +327,7 @@ async function loadCatalogs() {
   } catch {
     els.status.hidden = false;
     els.status.dataset.kind = "error";
-    els.status.textContent = "The live catalog could not be reached. Try again shortly, or open a source feed below.";
+    els.status.textContent = "The live catalog could not be reached. Try again shortly, or use the Source menu.";
     els.grid.replaceChildren();
     renderSourceActions(selectedPlatform);
   }
