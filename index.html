@@ -7,14 +7,20 @@
     <meta name="description" content="Current Jmars apps for iPhone, iPad and Apple TV, with live builds from the original catalogs.">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Jmars Apps</title>
-    <link rel="stylesheet" href="styles.css?v=apps-direct-8">
+    <link rel="stylesheet" href="styles.css?v=apps-direct-11">
     <script type="module" src="app.js?v=apps-direct-8"></script>
   </head>
   <body>
     <div class="fireplace-glow" aria-hidden="true"></div>
     <div class="snowfall" aria-hidden="true"></div>
-    <div class="ivy-frame" aria-hidden="true"></div>
-    <div class="ballpark-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ivy-frame" aria-hidden="true">
+      <span class="ivy-edge top"></span><span class="ivy-edge bottom"></span>
+      <span class="ivy-edge left"></span><span class="ivy-edge right"></span>
+    </div>
+    <div class="icicle-frame" aria-hidden="true">
+      <span class="icicle-edge top"></span><span class="icicle-edge bottom"></span>
+      <span class="icicle-edge left"></span><span class="icicle-edge right"></span>
+    </div>
 
     <header class="site-header">
       <a class="brand" href="#apps" aria-label="Jmars Apps">
@@ -31,12 +37,6 @@
       </div>
     </header>
 
-    <div class="wrigley-tribute" aria-label="2016 World Series champions tribute">
-      <span>2016 World Series Champions</span>
-      <span class="tribute-divider" aria-hidden="true">·</span>
-      <span>A North Side October to remember</span>
-    </div>
-
     <section class="referral-strip" aria-label="Referral offers">
       <p class="referral-disclosure">Referral links · I may receive rewards.</p>
       <div id="referral-bars" class="referral-bars"></div>
@@ -46,6 +46,11 @@
       <section class="catalog-section" aria-labelledby="catalog-title">
         <div class="section-heading">
           <h1 id="catalog-title">Apps</h1>
+          <aside class="wrigley-tribute" aria-label="Wrigley Field tribute: 2016 World Series Champions">
+            <span class="scoreboard-kicker">WRIGLEY FIELD · CHICAGO</span>
+            <strong>2016 WORLD SERIES CHAMPIONS</strong>
+            <span class="scoreboard-note">THE NORTH SIDE REMEMBERS</span>
+          </aside>
         </div>
 
         <div class="platform-row">

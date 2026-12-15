@@ -76,6 +76,24 @@ test("theme picker exposes only Classic and Wrigleyville", async () => {
   assert.doesNotMatch(html, />Christmas</);
 });
 
+test("Wrigleyville uses original brick, ivy, and full-perimeter seasonal lights", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /class="icicle-edge top"/);
+  assert.match(html, /class="icicle-edge bottom"/);
+  assert.match(html, /class="icicle-edge left"/);
+  assert.match(html, /class="icicle-edge right"/);
+  assert.match(css, /assets\/wrigley-icicle\.svg/);
+  assert.match(css, /assets\/wrigley-ivy-horizontal\.svg/);
+  assert.match(css, /assets\/wrigley-ivy-vertical\.svg/);
+  assert.match(css, /assets\/wrigley-brick\.svg/);
+  assert.match(css, /data-holiday="true"[^\n]+\.icicle-frame \{ display: block/);
+  for (const asset of ["wrigley-icicle.svg", "wrigley-ivy-horizontal.svg", "wrigley-ivy-vertical.svg", "wrigley-brick.svg"]) {
+    const svg = await readFile(new URL(`../assets/${asset}`, import.meta.url), "utf8");
+    assert.match(svg, /<svg\b/);
+  }
+});
+
 test("legacy Christmas preference migrates to persistent Wrigleyville", () => {
   assert.equal(resolveTheme("winter", true, new Date(2026, 11, 14)), "wrigleyville");
 });
