@@ -117,7 +117,10 @@ async function copyForNullSign() {
     ? "Source URL copied."
     : "Press and hold the URL below to copy it.";
 }
-document.querySelector("#nullsign").addEventListener("click", () => {
+const manualImport = node("button", "source-link", "Manual NullSign import");
+manualImport.type = "button";
+manualImport.setAttribute("aria-haspopup", "dialog");
+manualImport.addEventListener("click", () => {
   nullsignHelp.showModal();
   copyForNullSign();
 });
@@ -132,6 +135,8 @@ function renderSourceActions(platform) {
   const feather = document.querySelector("#feather");
   feather.hidden = platform !== "ios";
   feather.href = `feather://source/${feed}`;
+  document.querySelector("#nullsign").href = `nullsign://source/${feed}`;
+  actions.append(manualImport);
   sourceURL.textContent = feed;
   els.sources.replaceChildren(actions);
 }
